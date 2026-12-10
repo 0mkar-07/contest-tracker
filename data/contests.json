@@ -1,0 +1,245 @@
+{
+  "synced_at_utc": "2026-12-10T19:15:19Z",
+  "source": "local",
+  "statuses": {
+    "codeforces": {
+      "name": "Codeforces",
+      "ok": true,
+      "count": 5,
+      "error": null,
+      "checked_at_utc": "2026-12-10T19:15:19Z"
+    },
+    "leetcode": {
+      "name": "LeetCode",
+      "ok": true,
+      "count": 1,
+      "error": null,
+      "checked_at_utc": "2026-12-10T19:15:19Z"
+    },
+    "codechef": {
+      "name": "CodeChef",
+      "ok": true,
+      "count": 4,
+      "error": null,
+      "checked_at_utc": "2026-12-10T19:15:19Z"
+    },
+    "atcoder": {
+      "name": "AtCoder",
+      "ok": true,
+      "count": 9,
+      "error": null,
+      "checked_at_utc": "2026-12-10T19:15:19Z"
+    }
+  },
+  "contests": [
+    {
+      "id": "codeforces:1796727600:icpc-2026-online-challenge-2-powered-by-huawei",
+      "platform_id": "codeforces",
+      "platform": "Codeforces",
+      "color": "#3b82f6",
+      "title": "ICPC 2026 Online Challenge 2 powered by Huawei",
+      "start_utc": "2026-12-08T11:00:00Z",
+      "end_utc": "2026-12-22T11:00:00Z",
+      "duration_sec": 1209600,
+      "url": "https://codeforces.com/contest/2291"
+    },
+    {
+      "id": "codeforces:1796999700:codeforces-round-1140-div-3",
+      "platform_id": "codeforces",
+      "platform": "Codeforces",
+      "color": "#3b82f6",
+      "title": "Codeforces Round 1140 (Div. 3)",
+      "start_utc": "2026-12-11T14:35:00Z",
+      "end_utc": "2026-12-11T16:50:00Z",
+      "duration_sec": 8100,
+      "url": "https://codeforces.com/contest/2295"
+    },
+    {
+      "id": "atcoder:1797076800:atcoder-beginner-contest-488",
+      "platform_id": "atcoder",
+      "platform": "AtCoder",
+      "color": "#10b981",
+      "title": "AtCoder Beginner Contest 488",
+      "start_utc": "2026-12-12T12:00:00Z",
+      "end_utc": "2026-12-12T13:40:00Z",
+      "duration_sec": 6000,
+      "url": "https://atcoder.jp/contests/abc488"
+    },
+    {
+      "id": "leetcode:1797129000:weekly-contest-532",
+      "platform_id": "leetcode",
+      "platform": "LeetCode",
+      "color": "#f59e0b",
+      "title": "Weekly Contest 532",
+      "start_utc": "2026-12-13T02:30:00Z",
+      "end_utc": "2026-12-13T04:00:00Z",
+      "duration_sec": 5400,
+      "url": "https://leetcode.com/contest/weekly-contest-532"
+    },
+    {
+      "id": "codeforces:1797149100:2026-2027-icpc-nerc-northern-eurasia-finals-unra",
+      "platform_id": "codeforces",
+      "platform": "Codeforces",
+      "color": "#3b82f6",
+      "title": "2026-2027 ICPC, NERC, Northern Eurasia Finals (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
+      "start_utc": "2026-12-13T08:05:00Z",
+      "end_utc": "2026-12-13T13:05:00Z",
+      "duration_sec": 18000,
+      "url": "https://codeforces.com/contest/2296"
+    },
+    {
+      "id": "atcoder:1797163200:atcoder-grand-contest-080",
+      "platform_id": "atcoder",
+      "platform": "AtCoder",
+      "color": "#10b981",
+      "title": "AtCoder Grand Contest 080",
+      "start_utc": "2026-12-13T12:00:00Z",
+      "end_utc": "2026-12-13T15:00:00Z",
+      "duration_sec": 10800,
+      "url": "https://atcoder.jp/contests/agc080"
+    },
+    {
+      "id": "codeforces:1797258900:educational-codeforces-round-197-rated-for-div-2",
+      "platform_id": "codeforces",
+      "platform": "Codeforces",
+      "color": "#3b82f6",
+      "title": "Educational Codeforces Round 197 (Rated for Div. 2)",
+      "start_utc": "2026-12-14T14:35:00Z",
+      "end_utc": "2026-12-14T16:35:00Z",
+      "duration_sec": 7200,
+      "url": "https://codeforces.com/contest/2293"
+    },
+    {
+      "id": "codeforces:1797345300:codeforces-round-div-2",
+      "platform_id": "codeforces",
+      "platform": "Codeforces",
+      "color": "#3b82f6",
+      "title": "Codeforces Round (Div. 2)",
+      "start_utc": "2026-12-15T14:35:00Z",
+      "end_utc": "2026-12-15T16:35:00Z",
+      "duration_sec": 7200,
+      "url": "https://codeforces.com/contest/2297"
+    },
+    {
+      "id": "codechef:1797431400:starters-269",
+      "platform_id": "codechef",
+      "platform": "CodeChef",
+      "color": "#a855f7",
+      "title": "Starters 269",
+      "start_utc": "2026-12-16T14:30:00Z",
+      "end_utc": "2026-12-16T16:30:00Z",
+      "duration_sec": 7200,
+      "url": "https://www.codechef.com/START269"
+    },
+    {
+      "id": "atcoder:1797768000:unique-vision-programming-contest-2026-christmas",
+      "platform_id": "atcoder",
+      "platform": "AtCoder",
+      "color": "#10b981",
+      "title": "UNIQUE VISION Programming Contest 2026 (ChristmasAtCoder Beginner Contest 489)",
+      "start_utc": "2026-12-20T12:00:00Z",
+      "end_utc": "2026-12-20T13:40:00Z",
+      "duration_sec": 6000,
+      "url": "https://atcoder.jp/contests/abc489"
+    },
+    {
+      "id": "codechef:1798036200:starters-270",
+      "platform_id": "codechef",
+      "platform": "CodeChef",
+      "color": "#a855f7",
+      "title": "Starters 270",
+      "start_utc": "2026-12-23T14:30:00Z",
+      "end_utc": "2026-12-23T16:30:00Z",
+      "duration_sec": 7200,
+      "url": "https://www.codechef.com/START270"
+    },
+    {
+      "id": "atcoder:1798264800:atcoder-heuristic-contest-076",
+      "platform_id": "atcoder",
+      "platform": "AtCoder",
+      "color": "#10b981",
+      "title": "AtCoder Heuristic Contest 076",
+      "start_utc": "2026-12-26T06:00:00Z",
+      "end_utc": "2026-12-26T10:00:00Z",
+      "duration_sec": 14400,
+      "url": "https://atcoder.jp/contests/ahc076"
+    },
+    {
+      "id": "atcoder:1798286400:atcoder-goods-programming-contest-atcoder-beginn",
+      "platform_id": "atcoder",
+      "platform": "AtCoder",
+      "color": "#10b981",
+      "title": "AtCoder Goods Programming Contest (AtCoder Beginner Contest 490)",
+      "start_utc": "2026-12-26T12:00:00Z",
+      "end_utc": "2026-12-26T13:40:00Z",
+      "duration_sec": 6000,
+      "url": "https://atcoder.jp/contests/abc490"
+    },
+    {
+      "id": "atcoder:1798372800:atcoder-grand-contest-081",
+      "platform_id": "atcoder",
+      "platform": "AtCoder",
+      "color": "#10b981",
+      "title": "AtCoder Grand Contest 081",
+      "start_utc": "2026-12-27T12:00:00Z",
+      "end_utc": "2026-12-27T15:00:00Z",
+      "duration_sec": 10800,
+      "url": "https://atcoder.jp/contests/agc081"
+    },
+    {
+      "id": "codechef:1798641000:starters-271",
+      "platform_id": "codechef",
+      "platform": "CodeChef",
+      "color": "#a855f7",
+      "title": "Starters 271",
+      "start_utc": "2026-12-30T14:30:00Z",
+      "end_utc": "2026-12-30T16:30:00Z",
+      "duration_sec": 7200,
+      "url": "https://www.codechef.com/START271"
+    },
+    {
+      "id": "atcoder:1798891200:atcoder-beginner-contest-491",
+      "platform_id": "atcoder",
+      "platform": "AtCoder",
+      "color": "#10b981",
+      "title": "AtCoder Beginner Contest 491",
+      "start_utc": "2027-01-02T12:00:00Z",
+      "end_utc": "2027-01-02T13:40:00Z",
+      "duration_sec": 6000,
+      "url": "https://atcoder.jp/contests/abc491"
+    },
+    {
+      "id": "codechef:1799245800:starters-272",
+      "platform_id": "codechef",
+      "platform": "CodeChef",
+      "color": "#a855f7",
+      "title": "Starters 272",
+      "start_utc": "2027-01-06T14:30:00Z",
+      "end_utc": "2027-01-06T16:30:00Z",
+      "duration_sec": 7200,
+      "url": "https://www.codechef.com/START272"
+    },
+    {
+      "id": "atcoder:1800187200:atcoder-grand-contest-082",
+      "platform_id": "atcoder",
+      "platform": "AtCoder",
+      "color": "#10b981",
+      "title": "AtCoder Grand Contest 082",
+      "start_utc": "2027-01-17T12:00:00Z",
+      "end_utc": "2027-01-17T15:00:00Z",
+      "duration_sec": 10800,
+      "url": "https://atcoder.jp/contests/agc082"
+    },
+    {
+      "id": "atcoder:1800792000:atcoder-grand-contest-083",
+      "platform_id": "atcoder",
+      "platform": "AtCoder",
+      "color": "#10b981",
+      "title": "AtCoder Grand Contest 083",
+      "start_utc": "2027-01-24T12:00:00Z",
+      "end_utc": "2027-01-24T15:00:00Z",
+      "duration_sec": 10800,
+      "url": "https://atcoder.jp/contests/agc083"
+    }
+  ]
+}

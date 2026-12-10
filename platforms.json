@@ -1,0 +1,29 @@
+{
+  "builtin": {
+    "codeforces": {
+      "name": "Codeforces",
+      "enabled": true,
+      "color": "#3b82f6",
+      "url": "https://codeforces.com/contests"
+    },
+    "leetcode": {
+      "name": "LeetCode",
+      "enabled": true,
+      "color": "#f59e0b",
+      "url": "https://leetcode.com/contest/"
+    },
+    "codechef": {
+      "name": "CodeChef",
+      "enabled": true,
+      "color": "#a855f7",
+      "url": "https://www.codechef.com/contests"
+    },
+    "atcoder": {
+      "name": "AtCoder",
+      "enabled": true,
+      "color": "#10b981",
+      "url": "https://atcoder.jp/contests/"
+    }
+  },
+  "custom": []
+}
