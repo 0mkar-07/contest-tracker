@@ -79,11 +79,15 @@ async def background_refresher() -> None:
         try:
             cloud_url = (cfg.get("cloud_feed_url") or "").strip()
             if cloud_url:
-                await pull_cloud_feed(cloud_url)
-            else:
-                await sync_all(source="local")
+                cloud_data = await pull_cloud_feed(cloud_url)
+                if not is_stale(cloud_data, hours):
+                    continue
+            await sync_all(source="local")
         except Exception:
-            pass
+            try:
+                await sync_all(source="local")
+            except Exception:
+                pass
 
 
 @asynccontextmanager
@@ -145,11 +149,12 @@ async def get_contests():
     if is_stale(cached, hours):
         if cloud_url:
             try:
-                return await pull_cloud_feed(cloud_url)
+                cloud_data = await pull_cloud_feed(cloud_url)
+                if not is_stale(cloud_data, hours):
+                    return cloud_data
             except Exception:
                 pass
-        if cached is None:
-            return await sync_all(source="local")
+        return await sync_all(source="local")
     return cached
 
 
@@ -165,12 +170,6 @@ async def trigger_sync(req: SyncRequest):
             return await pull_cloud_feed(cloud_url)
         except Exception as exc:
             raise HTTPException(status_code=502, detail=f"Cloud fetch failed: {exc}") from exc
-
-    if req.mode == "auto" and cloud_url:
-        try:
-            return await pull_cloud_feed(cloud_url)
-        except Exception:
-            pass
 
     return await sync_all(source="local")
 

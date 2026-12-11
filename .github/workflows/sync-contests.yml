@@ -3,6 +3,8 @@ name: Sync Coding Contests (Every 6h)
 on:
   schedule:
     - cron: "0 */6 * * *"
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
