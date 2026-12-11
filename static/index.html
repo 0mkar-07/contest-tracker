@@ -1,169 +1,247 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contest Tracker</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --panel: #131926;
-      --panel-2: #1a2234;
-      --border: #263147;
-      --text: #e6edf7;
-      --muted: #8b9bb4;
+      --bg: #09090b;
+      --surface: #0f1014;
+      --surface-hover: #16181f;
+      --border: #23262f;
+      --border-strong: #323746;
+      --text: #f4f4f5;
+      --muted: #8b90a0;
       --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --green: #10b981;
-      --amber: #f59e0b;
-      --red: #ef4444;
+      --live: #10b981;
+      --soon: #f59e0b;
+      --danger: #ef4444;
+      --kbd-bg: #1c1f28;
+    }
+    html[data-theme="light"] {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-hover: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #18181b;
+      --muted: #71717a;
+      --accent: #2563eb;
+      --live: #059669;
+      --soon: #d97706;
+      --danger: #dc2626;
+      --kbd-bg: #f4f4f5;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      font-size: 13.5px;
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
-    header {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-      margin-bottom: 20px;
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 56px; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
     }
-    .brand h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
-    .sync-meta { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .title-group { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .title-group h1 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; }
+    .meta { font-size: 0.78rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     button, .btn {
-      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 13px; border-radius: 8px; font-size: 0.86rem; font-weight: 500;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.12s, border-color 0.12s;
     }
-    button:hover, .btn:hover { background: #232d42; border-color: #3a4a6b; }
-    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    button.primary:hover { background: var(--accent-hover); }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button:hover, .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    button.primary:hover { opacity: 0.88; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
     .admin-only { display: none; }
     body.is-admin .admin-only { display: inline-flex; }
 
-    .controls {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-      margin-bottom: 14px;
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem; padding: 1px 5px; border-radius: 4px;
+      background: var(--kbd-bg); border: 1px solid var(--border); color: var(--muted);
     }
-    .pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-    .pill {
-      padding: 5px 11px; border-radius: 999px; font-size: 0.8rem; border: 1px solid var(--border);
-      background: var(--panel); color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .pill.active { background: var(--panel-2); color: var(--text); border-color: var(--accent); }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-    .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 500;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pill:hover { color: var(--text); border-color: var(--border-strong); }
+    .pill.active { color: var(--text); border-color: var(--text); background: var(--surface-hover); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+    .right-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .search-box { position: relative; display: inline-flex; align-items: center; }
+    .search-box input { padding-right: 28px; width: 210px; }
+    .search-box kbd { position: absolute; right: 8px; pointer-events: none; }
     input, select {
-      background: var(--panel); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 11px; border-radius: 8px; font-size: 0.86rem; outline: none;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; outline: none;
     }
     input:focus, select:focus { border-color: var(--accent); }
 
-    .card-list { display: flex; flex-direction: column; gap: 10px; }
-    .contest-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
-      transition: border-color 0.15s;
+    /* Pro Table */
+    .table-wrap {
+      border: 1px solid var(--border); border-radius: 8px; overflow-x: auto;
+      background: var(--surface);
     }
-    .contest-card:hover { border-color: #394867; }
-    .contest-card.live { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.05); }
-    .contest-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
-    .badge {
-      font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 6px;
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    table { width: 100%; border-collapse: collapse; text-align: left; min-width: 720px; }
+    thead th {
+      font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--border);
+      user-select: none; white-space: nowrap;
     }
-    .live-badge { background: rgba(16, 185, 129, 0.18); color: #34d399; border-color: rgba(16, 185, 129, 0.4); }
-    .contest-title { font-size: 1rem; font-weight: 600; color: var(--text); }
-    .contest-sub { font-size: 0.82rem; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
-    .right-col { display: flex; align-items: center; gap: 14px; }
-    .countdown { text-align: right; min-width: 118px; }
-    .countdown .val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; font-weight: 600; }
-    .countdown .lbl { font-size: 0.72rem; color: var(--muted); }
-    .soon { color: var(--amber); }
-    .live-txt { color: #34d399; }
+    thead th.sortable { cursor: pointer; }
+    thead th.sortable:hover { color: var(--text); }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-hover); }
+    tbody tr.live-row { background: rgba(16, 185, 129, 0.04); }
+    td { padding: 10px 14px; vertical-align: middle; }
 
-    .empty {
-      text-align: center; padding: 48px 20px; color: var(--muted);
-      background: var(--panel); border: 1px dashed var(--border); border-radius: 12px;
+    .plat-cell { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; white-space: nowrap; }
+    .mono-badge {
+      width: 22px; height: 22px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      border: 1px solid;
+    }
+    .contest-name { font-weight: 500; color: var(--text); }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 0.68rem; font-weight: 600;
+      color: var(--live); border: 1px solid rgba(16,185,129,0.4); background: rgba(16,185,129,0.1);
+      padding: 1px 6px; border-radius: 4px; margin-right: 6px; vertical-align: middle;
+    }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--live); animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .progress-track {
+      height: 3px; width: 100%; max-width: 260px; background: var(--border);
+      border-radius: 99px; overflow: hidden; margin-top: 5px;
+    }
+    .progress-fill { height: 100%; background: var(--live); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; white-space: nowrap; }
+    .muted { color: var(--muted); }
+    .soon { color: var(--soon); font-weight: 600; }
+    .live-txt { color: var(--live); font-weight: 600; }
+    .act-cell { display: flex; gap: 6px; justify-content: flex-end; white-space: nowrap; }
+    .btn-sm { padding: 4px 8px; font-size: 0.75rem; }
+
+    .empty-row td { text-align: center; padding: 44px 16px; color: var(--muted); }
+    .footer-hints {
+      margin-top: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 0.75rem; color: var(--muted);
     }
 
+    /* Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.68); display: none;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none;
       align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; padding: 20px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 18px;
     }
-    .modal h2 { margin: 0 0 14px; font-size: 1.15rem; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .modal h2 { margin: 0 0 12px; font-size: 1rem; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
     .field input, .field select { width: 100%; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
     .preview-box {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px; font-size: 0.8rem; margin-top: 10px; max-height: 160px; overflow-y: auto;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+      padding: 8px; font-size: 0.76rem; margin-top: 8px; max-height: 150px; overflow-y: auto;
     }
     .platform-manage-row {
       display: flex; align-items: center; justify-content: space-between;
       padding: 8px 0; border-bottom: 1px solid var(--border);
     }
     .platform-manage-row:last-child { border-bottom: none; }
-    .err-msg { color: var(--red); font-size: 0.82rem; margin-top: 6px; }
-    @media (max-width: 640px) {
-      .contest-card { grid-template-columns: 1fr; }
-      .right-col { justify-content: space-between; }
-      .countdown { text-align: left; }
-    }
+    .err-msg { color: var(--danger); font-size: 0.78rem; margin-top: 6px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="title-group">
         <h1>Contest Tracker</h1>
-        <div class="sync-meta" id="syncMeta">Loading contests...</div>
+        <span class="meta" id="syncMeta">Loading...</span>
       </div>
       <div class="actions">
-        <button id="syncBtn" class="primary" onclick="syncNow()">↻ Sync Now</button>
+        <button id="syncBtn" class="primary" onclick="syncNow()">↻ Sync <kbd>R</kbd></button>
+        <button id="copyBtn" onclick="copySchedule()">Copy Week</button>
+        <button id="themeBtn" onclick="toggleTheme()" title="Toggle Light/Dark (T)">◐</button>
         <button class="admin-only" onclick="openModal('addModal')">+ Add Platform</button>
         <button class="admin-only" onclick="openPlatformsModal()">Platforms</button>
         <button id="adminLoginBtn" onclick="openModal('adminModal')">🔒 Admin</button>
         <button id="adminLogoutBtn" class="admin-only" onclick="adminLogout()">🔓 Logout</button>
       </div>
-    </header>
+    </div>
 
-    <div class="controls">
+    <div class="toolbar">
       <div class="pills" id="platformPills"></div>
-      <div class="search-row">
-        <select id="timeFilter" onchange="renderContests()">
+      <div class="right-tools">
+        <select id="timeFilter" onchange="renderTable()">
           <option value="all">All Upcoming</option>
           <option value="live">Live Now</option>
-          <option value="24h">Next 24 Hours</option>
+          <option value="24h">Next 24h</option>
           <option value="7d">Next 7 Days</option>
         </select>
-        <input id="searchInput" type="search" placeholder="Search contests..." oninput="renderContests()" />
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="Filter contests..." oninput="renderTable()" />
+          <kbd>/</kbd>
+        </div>
       </div>
     </div>
 
-    <div class="card-list" id="contestList"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="sortable" onclick="setSort('platform')">Platform <span id="sort-platform"></span></th>
+            <th class="sortable" onclick="setSort('title')">Contest <span id="sort-title"></span></th>
+            <th class="sortable" onclick="setSort('start_utc')">Starts (Local) <span id="sort-start_utc">↑</span></th>
+            <th class="sortable" onclick="setSort('duration_sec')">Duration <span id="sort-duration_sec"></span></th>
+            <th>Time Left</th>
+            <th style="text-align:right;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="contestBody"></tbody>
+      </table>
+    </div>
+
+    <div class="footer-hints">
+      <span>Auto-syncs every 6h · Times shown in your local timezone</span>
+      <span>Shortcuts: <kbd>/</kbd> Search · <kbd>R</kbd> Sync · <kbd>T</kbd> Theme</span>
+    </div>
   </div>
 
   <!-- Admin Login Modal -->
   <div class="modal-backdrop" id="adminModal">
-    <div class="modal" style="max-width:380px;">
+    <div class="modal" style="max-width:360px;">
       <h2>Admin Unlock</h2>
-      <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
-        Enter your Admin PIN to add, enable/disable, or delete contest platforms.
+      <p style="font-size:0.8rem;color:var(--muted);margin-top:0;">
+        Enter your Admin PIN to manage contest platforms.
       </p>
       <div class="field">
         <label>Admin PIN</label>
@@ -280,97 +358,79 @@
 
   <script>
     const TOKEN_KEY = "contest_tracker_admin_token";
+    const THEME_KEY = "contest_tracker_theme";
     let state = {
       contests: [],
       statuses: {},
       synced_at_utc: null,
-      source: "cloud",
       platforms: { builtin: {}, custom: [] },
       activePlatform: "all",
+      sortKey: "start_utc",
+      sortAsc: true,
     };
 
-    function getAdminToken() { return sessionStorage.getItem(TOKEN_KEY) || ""; }
+    // Theme
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
 
+    // Admin Auth
+    function getAdminToken() { return sessionStorage.getItem(TOKEN_KEY) || ""; }
     function setAdminMode(enabled) {
       document.body.classList.toggle("is-admin", enabled);
       document.getElementById("adminLoginBtn").style.display = enabled ? "none" : "inline-flex";
     }
-
     async function checkSavedAdmin() {
       const tok = getAdminToken();
       if (!tok) return setAdminMode(false);
       const res = await fetch("/api/admin/verify", { headers: { Authorization: `Bearer ${tok}` } });
       if (res.ok) setAdminMode(true);
-      else {
-        sessionStorage.removeItem(TOKEN_KEY);
-        setAdminMode(false);
-      }
+      else { sessionStorage.removeItem(TOKEN_KEY); setAdminMode(false); }
     }
-
     async function adminFetch(url, opts = {}) {
-      const tok = getAdminToken();
-      const headers = { ...(opts.headers || {}), Authorization: `Bearer ${tok}` };
-      const res = await fetch(url, { ...opts, headers });
-      if (res.status === 401) {
-        adminLogout();
-        openModal("adminModal");
-        throw new Error("Admin session expired");
-      }
+      const res = await fetch(url, { ...opts, headers: { ...(opts.headers || {}), Authorization: `Bearer ${getAdminToken()}` } });
+      if (res.status === 401) { adminLogout(); openModal("adminModal"); throw new Error("Unauthorized"); }
       return res;
     }
-
     async function adminLogin() {
       const pin = document.getElementById("adminPinInput").value;
       const errEl = document.getElementById("adminLoginErr");
       errEl.textContent = "";
       const res = await fetch("/api/admin/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin })
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin })
       });
       const data = await res.json();
-      if (!res.ok) {
-        errEl.textContent = data.detail || "Invalid PIN";
-        return;
-      }
+      if (!res.ok) { errEl.textContent = data.detail || "Invalid PIN"; return; }
       sessionStorage.setItem(TOKEN_KEY, data.token);
       document.getElementById("adminPinInput").value = "";
       setAdminMode(true);
       closeModal("adminModal");
     }
+    function adminLogout() { sessionStorage.removeItem(TOKEN_KEY); setAdminMode(false); }
 
-    function adminLogout() {
-      sessionStorage.removeItem(TOKEN_KEY);
-      setAdminMode(false);
-    }
-
+    // Helpers
     function escapeHtml(str) {
       return String(str ?? "").replace(/[&<>"']/g, s => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[s]));
     }
-
+    function monogram(name) {
+      const map = { Codeforces: "CF", LeetCode: "LC", CodeChef: "CC", AtCoder: "AC" };
+      if (map[name]) return map[name];
+      return name.slice(0, 2).toUpperCase();
+    }
     function formatDuration(sec) {
-      if (!sec) return "";
+      if (!sec) return "—";
       const h = Math.floor(sec / 3600);
       const m = Math.floor((sec % 3600) / 60);
       return h > 0 ? `${h}h ${String(m).padStart(2, "0")}m` : `${m}m`;
     }
-
-    function formatCountdown(startIso, endIso) {
-      const now = Date.now();
-      const start = new Date(startIso).getTime();
-      const end = new Date(endIso).getTime();
-      if (now >= start && now <= end) {
-        const rem = Math.max(0, Math.floor((end - now) / 1000));
-        return { text: "LIVE NOW", sub: `Ends in ${formatTimeParts(rem)}`, cls: "live-txt", isLive: true };
-      }
-      if (now > end) return { text: "Ended", sub: "", cls: "", isLive: false, ended: true };
-      const diff = Math.floor((start - now) / 1000);
-      const cls = diff < 86400 ? "soon" : "";
-      return { text: formatTimeParts(diff), sub: "Time left", cls, isLive: false };
-    }
-
     function formatTimeParts(sec) {
       const d = Math.floor(sec / 86400);
       const h = Math.floor((sec % 86400) / 3600);
@@ -379,20 +439,41 @@
       if (d > 0) return `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m`;
       return `${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
     }
-
+    function formatCountdown(startIso, endIso) {
+      const now = Date.now();
+      const start = new Date(startIso).getTime();
+      const end = new Date(endIso).getTime();
+      if (now >= start && now <= end) {
+        const rem = Math.max(0, Math.floor((end - now) / 1000));
+        const pct = Math.min(100, Math.max(0, ((now - start) / Math.max(1, end - start)) * 100));
+        return { text: `${formatTimeParts(rem)} left`, cls: "live-txt", isLive: true, pct };
+      }
+      if (now > end) return { text: "Ended", cls: "muted", isLive: false, pct: 100 };
+      const diff = Math.floor((start - now) / 1000);
+      return { text: formatTimeParts(diff), cls: diff < 86400 ? "soon" : "", isLive: false, pct: 0 };
+    }
     function formatLocalDateTime(iso) {
       return new Date(iso).toLocaleString(undefined, {
-        weekday: "short", month: "short", day: "numeric",
-        hour: "2-digit", minute: "2-digit"
+        weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
       });
+    }
+    function googleCalUrl(c) {
+      const fmt = d => new Date(d).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const params = new URLSearchParams({
+        action: "TEMPLATE",
+        text: `[${c.platform}] ${c.title}`,
+        dates: `${fmt(c.start_utc)}/${fmt(c.end_utc)}`,
+        details: `Contest link: ${c.url}`,
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
     }
 
     function renderSyncMeta() {
       const el = document.getElementById("syncMeta");
-      if (!state.synced_at_utc) { el.textContent = "Not synced yet"; return; }
+      if (!state.synced_at_utc) { el.textContent = "not synced"; return; }
       const mins = Math.max(0, Math.floor((Date.now() - new Date(state.synced_at_utc).getTime()) / 60000));
       const ago = mins < 1 ? "just now" : mins < 60 ? `${mins}m ago` : `${Math.floor(mins / 60)}h ${mins % 60}m ago`;
-      el.textContent = `Last synced ${ago} · Auto-updates every 6h · ${state.contests.length} contests`;
+      el.textContent = `synced ${ago} · ${state.contests.length} contests`;
     }
 
     function renderPills() {
@@ -407,26 +488,27 @@
       container.innerHTML = list.map(p => {
         const st = state.statuses[p.id];
         const dotColor = p.id === "all" ? p.color : (st && !st.ok ? "#ef4444" : p.color);
-        const title = st && !st.ok ? `title="Error: ${escapeHtml(st.error)}"` : "";
-        return `<button class="pill ${state.activePlatform === p.id ? "active" : ""}" ${title} onclick="selectPlatform('${p.id}')">
+        return `<button class="pill ${state.activePlatform === p.id ? "active" : ""}" onclick="selectPlatform('${p.id}')">
           <span class="dot" style="background:${dotColor}"></span>${escapeHtml(p.name)}
         </button>`;
       }).join("");
     }
+    function selectPlatform(pid) { state.activePlatform = pid; renderPills(); renderTable(); }
 
-    function selectPlatform(pid) {
-      state.activePlatform = pid;
-      renderPills();
-      renderContests();
+    function setSort(key) {
+      if (state.sortKey === key) state.sortAsc = !state.sortAsc;
+      else { state.sortKey = key; state.sortAsc = true; }
+      ["platform", "title", "start_utc", "duration_sec"].forEach(k => {
+        document.getElementById(`sort-${k}`).textContent = k === state.sortKey ? (state.sortAsc ? "↑" : "↓") : "";
+      });
+      renderTable();
     }
 
-    function renderContests() {
+    function getFilteredSorted() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const tf = document.getElementById("timeFilter").value;
       const now = Date.now();
-      const listEl = document.getElementById("contestList");
-
-      const filtered = state.contests.filter(c => {
+      const items = state.contests.filter(c => {
         if (state.activePlatform !== "all" && c.platform_id !== state.activePlatform) return false;
         if (q && !c.title.toLowerCase().includes(q) && !c.platform.toLowerCase().includes(q)) return false;
         const start = new Date(c.start_utc).getTime();
@@ -437,44 +519,65 @@
         if (tf === "7d" && start - now > 7 * 86400 * 1000) return false;
         return true;
       });
+      items.sort((a, b) => {
+        const av = a[state.sortKey], bv = b[state.sortKey];
+        const cmp = typeof av === "number" ? av - bv : String(av).localeCompare(String(bv));
+        return state.sortAsc ? cmp : -cmp;
+      });
+      return items;
+    }
 
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty">No matching upcoming contests. Try clicking <b>Sync Now</b> or changing filters.</div>`;
+    function renderTable() {
+      const body = document.getElementById("contestBody");
+      const items = getFilteredSorted();
+      if (!items.length) {
+        body.innerHTML = `<tr class="empty-row"><td colspan="6">No matching upcoming contests. Press <kbd>R</kbd> to sync or adjust filters.</td></tr>`;
         return;
       }
-
-      listEl.innerHTML = filtered.map(c => {
+      body.innerHTML = items.map(c => {
         const cd = formatCountdown(c.start_utc, c.end_utc);
-        return `<div class="contest-card ${cd.isLive ? "live" : ""}">
-          <div>
-            <div class="contest-top">
-              <span class="badge" style="color:${c.color};border-color:${c.color}44">${escapeHtml(c.platform)}</span>
-              ${cd.isLive ? `<span class="badge live-badge">LIVE</span>` : ""}
-              <span class="contest-title">${escapeHtml(c.title)}</span>
+        return `<tr class="${cd.isLive ? "live-row" : ""}">
+          <td>
+            <span class="plat-cell">
+              <span class="mono-badge" style="color:${c.color};border-color:${c.color}55;background:${c.color}14">${escapeHtml(monogram(c.platform))}</span>
+              ${escapeHtml(c.platform)}
+            </span>
+          </td>
+          <td>
+            ${cd.isLive ? `<span class="live-pill"><span class="live-dot"></span>LIVE</span>` : ""}
+            <span class="contest-name">${escapeHtml(c.title)}</span>
+            ${cd.isLive ? `<div class="progress-track"><div class="progress-fill" style="width:${cd.pct.toFixed(1)}%"></div></div>` : ""}
+          </td>
+          <td class="mono muted">${formatLocalDateTime(c.start_utc)}</td>
+          <td class="mono muted">${formatDuration(c.duration_sec)}</td>
+          <td class="mono countdown-cell ${cd.cls}" data-start="${c.start_utc}" data-end="${c.end_utc}">${cd.text}</td>
+          <td>
+            <div class="act-cell">
+              <a class="btn btn-sm" href="${googleCalUrl(c)}" target="_blank" rel="noopener noreferrer" title="Add to Google Calendar">+ Cal</a>
+              <a class="btn btn-sm" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
             </div>
-            <div class="contest-sub">
-              <span>📅 ${formatLocalDateTime(c.start_utc)}</span>
-              <span>⏱ ${formatDuration(c.duration_sec)}</span>
-            </div>
-          </div>
-          <div class="right-col">
-            <div class="countdown" data-start="${c.start_utc}" data-end="${c.end_utc}">
-              <div class="val ${cd.cls}">${cd.text}</div>
-              <div class="lbl">${cd.sub}</div>
-            </div>
-            <a class="btn" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
-          </div>
-        </div>`;
+          </td>
+        </tr>`;
       }).join("");
     }
 
     function tickCountdowns() {
-      document.querySelectorAll(".countdown").forEach(el => {
+      document.querySelectorAll(".countdown-cell").forEach(el => {
         const cd = formatCountdown(el.dataset.start, el.dataset.end);
-        el.querySelector(".val").textContent = cd.text;
-        el.querySelector(".val").className = `val ${cd.cls}`;
-        el.querySelector(".lbl").textContent = cd.sub;
+        el.textContent = cd.text;
+        el.className = `mono countdown-cell ${cd.cls}`;
       });
+    }
+
+    async function copySchedule() {
+      const now = Date.now();
+      const week = state.contests.filter(c => new Date(c.start_utc).getTime() - now <= 7 * 86400 * 1000 && new Date(c.end_utc).getTime() >= now);
+      const lines = week.map(c => `• [${c.platform}] ${c.title}\n  ${formatLocalDateTime(c.start_utc)} (${formatDuration(c.duration_sec)}) → ${c.url}`);
+      const text = lines.length ? `Upcoming Contests (Next 7 Days):\n\n${lines.join("\n\n")}` : "No contests in the next 7 days.";
+      await navigator.clipboard.writeText(text);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "Copied ✓";
+      setTimeout(() => btn.textContent = "Copy Week", 1600);
     }
 
     async function loadAll() {
@@ -485,12 +588,11 @@
         state.contests = cData.contests || [];
         state.statuses = cData.statuses || {};
         state.synced_at_utc = cData.synced_at_utc;
-        state.source = cData.source;
       }
       state.platforms = pData;
       renderSyncMeta();
       renderPills();
-      renderContests();
+      renderTable();
     }
 
     async function syncNow() {
@@ -503,25 +605,35 @@
         state.contests = data.contests || [];
         state.statuses = data.statuses || {};
         state.synced_at_utc = data.synced_at_utc;
-        state.source = data.source;
         renderSyncMeta();
         renderPills();
-        renderContests();
+        renderTable();
       } finally {
         btn.disabled = false;
-        btn.textContent = "↻ Sync Now";
+        btn.innerHTML = "↻ Sync <kbd>R</kbd>";
       }
     }
 
+    // Keyboard shortcuts
+    document.addEventListener("keydown", e => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
+        if (e.key === "Escape") document.activeElement.blur();
+        return;
+      }
+      if (e.key === "/") { e.preventDefault(); document.getElementById("searchInput").focus(); }
+      else if (e.key.toLowerCase() === "r") syncNow();
+      else if (e.key.toLowerCase() === "t") toggleTheme();
+    });
+
+    // Modals
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
     function updateCustomFields() {
       const t = document.getElementById("cpType").value;
       document.getElementById("jsonFields").style.display = t === "json" ? "block" : "none";
       document.getElementById("htmlFields").style.display = t === "html" ? "block" : "none";
     }
-
     function readCustomForm() {
       return {
         name: document.getElementById("cpName").value.trim(),
@@ -539,38 +651,27 @@
         link_selector: document.getElementById("cpLinkSel").value.trim(),
       };
     }
-
     async function testCustomPlatform() {
       const box = document.getElementById("testPreview");
-      box.style.display = "block";
-      box.textContent = "Testing...";
+      box.style.display = "block"; box.textContent = "Testing...";
       const res = await adminFetch("/api/platforms/test", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(readCustomForm())
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(readCustomForm())
       });
       const data = await res.json();
-      if (!data.ok) {
-        box.innerHTML = `<span style="color:var(--red)">Error: ${escapeHtml(data.error)}</span>`;
-        return;
-      }
-      box.innerHTML = `<div style="color:var(--green);margin-bottom:6px;">Found ${data.count} contests! Preview:</div>` +
+      if (!data.ok) { box.innerHTML = `<span style="color:var(--danger)">Error: ${escapeHtml(data.error)}</span>`; return; }
+      box.innerHTML = `<div style="color:var(--live);margin-bottom:4px;">Found ${data.count} contests:</div>` +
         data.sample.map(s => `<div>• ${escapeHtml(s.title)} (${formatLocalDateTime(s.start_utc)})</div>`).join("");
     }
-
     async function saveCustomPlatform() {
       const payload = readCustomForm();
       if (!payload.name || !payload.url) return alert("Name and URL are required.");
       await adminFetch("/api/platforms/custom", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
       });
       closeModal("addModal");
       await syncNow();
       await loadAll();
     }
-
     function openPlatformsModal() {
       const el = document.getElementById("platformsManageList");
       const rows = [];
@@ -582,26 +683,22 @@
       }
       for (const c of state.platforms.custom || []) {
         rows.push(`<div class="platform-manage-row">
-          <span><span class="dot" style="background:${c.color};margin-right:8px;"></span>${escapeHtml(c.name)} <small style="color:var(--muted)">(${c.type})</small></span>
+          <span><span class="dot" style="background:${c.color};margin-right:8px;"></span>${escapeHtml(c.name)} <small class="muted">(${c.type})</small></span>
           <div style="display:flex;gap:10px;align-items:center;">
             <input type="checkbox" ${c.enabled !== false ? "checked" : ""} onchange="togglePlatform('${c.id}', this.checked)" />
-            <button onclick="deleteCustom('${c.id}')" style="padding:3px 8px;color:var(--red);">Delete</button>
+            <button onclick="deleteCustom('${c.id}')" style="padding:3px 8px;color:var(--danger);">Delete</button>
           </div>
         </div>`);
       }
       el.innerHTML = rows.join("");
       openModal("platformsModal");
     }
-
     async function togglePlatform(pid, enabled) {
       await adminFetch("/api/platforms/toggle", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ platform_id: pid, enabled })
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ platform_id: pid, enabled })
       });
       await loadAll();
     }
-
     async function deleteCustom(pid) {
       await adminFetch(`/api/platforms/custom/${pid}`, { method: "DELETE" });
       await loadAll();
