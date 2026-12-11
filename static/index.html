@@ -3,35 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contest Tracker</title>
+  <title>Contest Tracker Pro</title>
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #0f1014;
-      --surface-hover: #16181f;
-      --border: #23262f;
-      --border-strong: #323746;
-      --text: #f4f4f5;
-      --muted: #8b90a0;
-      --accent: #3b82f6;
+      --bg: #090b10;
+      --bg-sidebar: #0c0f16;
+      --surface: #111520;
+      --surface-2: #161b28;
+      --surface-hover: #1a2030;
+      --border: #1e2433;
+      --border-strong: #2c3549;
+      --text: #eef2f8;
+      --muted: #7f899f;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.14);
       --live: #10b981;
       --soon: #f59e0b;
       --danger: #ef4444;
-      --kbd-bg: #1c1f28;
     }
     html[data-theme="light"] {
-      --bg: #fafafa;
+      --bg: #f6f7fb;
+      --bg-sidebar: #ffffff;
       --surface: #ffffff;
-      --surface-hover: #f4f4f5;
-      --border: #e4e4e7;
-      --border-strong: #d4d4d8;
-      --text: #18181b;
-      --muted: #71717a;
-      --accent: #2563eb;
+      --surface-2: #f1f3f9;
+      --surface-hover: #eef1f7;
+      --border: #e3e6ef;
+      --border-strong: #cfd5e3;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.1);
       --live: #059669;
       --soon: #d97706;
       --danger: #dc2626;
-      --kbd-bg: #f4f4f5;
     }
     * { box-sizing: border-box; }
     body {
@@ -43,206 +47,366 @@
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 56px; }
+    .app-shell { display: flex; flex-direction: column; min-height: 100vh; }
 
-    /* Top Bar */
+    /* Top Header */
     .topbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+      height: 56px; padding: 0 18px; border-bottom: 1px solid var(--border);
+      background: var(--bg-sidebar); display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      position: sticky; top: 0; z-index: 40;
     }
-    .title-group { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-    .title-group h1 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; }
-    .meta { font-size: 0.78rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 0.98rem; white-space: nowrap; }
+    .brand-icon {
+      width: 26px; height: 26px; border-radius: 7px; background: var(--accent-soft);
+      border: 1px solid rgba(99,102,241,0.35); color: #818cf8;
+      display: inline-flex; align-items: center; justify-content: center; font-family: monospace; font-size: 0.78rem; font-weight: 700;
+    }
+    .pro-badge {
+      font-size: 0.68rem; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+      background: var(--accent-soft); color: #818cf8; border: 1px solid rgba(99,102,241,0.35);
+    }
+    .search-wrap { flex: 1; max-width: 440px; position: relative; }
+    .search-wrap input {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 12px 7px 32px; color: var(--text); font-size: 0.82rem; outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--accent); }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.8rem; pointer-events: none; }
 
-    .actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
     button, .btn {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      padding: 6px 11px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;
+      padding: 6px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 500;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
       transition: background 0.12s, border-color 0.12s;
     }
     button:hover, .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
-    button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-    button.primary:hover { opacity: 0.88; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .admin-only { display: none; }
-    body.is-admin .admin-only { display: inline-flex; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .theme-switch {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); cursor: pointer; font-size: 0.78rem;
+    }
+    .avatar-btn {
+      width: 30px; height: 30px; border-radius: 50%; padding: 0; justify-content: center;
+      background: var(--surface-2); border: 1px solid var(--border-strong); font-weight: 600; font-size: 0.78rem;
+    }
+    .avatar-btn.unlocked { border-color: var(--live); color: var(--live); }
 
+    /* Body Layout */
+    .main-layout { display: flex; flex: 1; }
+    .sidebar {
+      width: 220px; flex-shrink: 0; background: var(--bg-sidebar); border-right: 1px solid var(--border);
+      padding: 14px 12px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 3px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px;
+      color: var(--muted); font-weight: 500; font-size: 0.84rem; cursor: pointer; border: 1px solid transparent;
+      background: transparent; width: 100%; text-align: left;
+    }
+    .nav-item:hover { color: var(--text); background: var(--surface); }
+    .nav-item.active { color: var(--text); background: var(--accent-soft); border-color: rgba(99,102,241,0.3); }
+
+    .side-section { margin-top: 20px; }
+    .side-label { font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding: 0 8px 8px; }
+    .plat-check {
+      display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px;
+      cursor: pointer; font-size: 0.82rem; color: var(--text); user-select: none;
+    }
+    .plat-check:hover { background: var(--surface); }
+    .plat-check input { accent-color: var(--accent); cursor: pointer; }
+    .plat-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+    .week-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 12px; margin-top: 16px;
+    }
+    .week-card .wc-title { font-size: 0.78rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .week-card .wc-sub { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+    .side-hints { display: flex; gap: 10px; font-size: 0.72rem; color: var(--muted); padding: 10px 4px 0; }
     kbd {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.7rem; padding: 1px 5px; border-radius: 4px;
-      background: var(--kbd-bg); border: 1px solid var(--border); color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.68rem;
+      padding: 1px 5px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
     }
 
-    /* Filter Toolbar */
-    .toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 12px;
-    }
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .pill {
-      padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 500;
-      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .pill:hover { color: var(--text); border-color: var(--border-strong); }
-    .pill.active { color: var(--text); border-color: var(--text); background: var(--surface-hover); }
-    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    /* Main Content */
+    .content { flex: 1; padding: 20px 24px 48px; min-width: 0; }
+    .content-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .content-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .content-title h2 { margin: 0; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; }
+    .content-sub { font-size: 0.8rem; color: var(--muted); }
 
-    .right-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .search-box { position: relative; display: inline-flex; align-items: center; }
-    .search-box input { padding-right: 28px; width: 210px; }
-    .search-box kbd { position: absolute; right: 8px; pointer-events: none; }
-    input, select {
+    .seg-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+    .seg-btn { border: none; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 6px; font-size: 0.78rem; }
+    .seg-btn.active { background: var(--accent-soft); color: var(--text); }
+
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .pill-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-tab {
+      padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 500;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer;
+    }
+    .pill-tab.active { background: var(--accent-soft); color: var(--text); border-color: rgba(99,102,241,0.45); }
+    .dropdowns { display: flex; gap: 8px; }
+    select {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; outline: none;
+      padding: 5px 10px; border-radius: 7px; font-size: 0.78rem; outline: none; cursor: pointer;
     }
-    input:focus, select:focus { border-color: var(--accent); }
 
-    /* Pro Table */
-    .table-wrap {
-      border: 1px solid var(--border); border-radius: 8px; overflow-x: auto;
-      background: var(--surface);
-    }
-    table { width: 100%; border-collapse: collapse; text-align: left; min-width: 720px; }
+    /* Grouped Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0 5px; min-width: 720px; }
     thead th {
-      font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
-      color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--border);
-      user-select: none; white-space: nowrap;
+      font-size: 0.74rem; font-weight: 500; color: var(--muted); padding: 6px 12px;
+      text-align: left; cursor: pointer; user-select: none; white-space: nowrap;
+      border-bottom: 1px solid var(--border);
     }
-    thead th.sortable { cursor: pointer; }
-    thead th.sortable:hover { color: var(--text); }
-    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
-    tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: var(--surface-hover); }
-    tbody tr.live-row { background: rgba(16, 185, 129, 0.04); }
-    td { padding: 10px 14px; vertical-align: middle; }
+    thead th:hover { color: var(--text); }
+    tr.group-row td {
+      padding: 12px 4px 4px; font-size: 0.82rem; font-weight: 600; color: var(--text);
+      background: transparent !important; border: none !important;
+    }
+    tr.data-row td {
+      background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 10px 12px; vertical-align: middle;
+    }
+    tr.data-row td:first-child { border-left: 1px solid var(--border); border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+    tr.data-row td:last-child { border-right: 1px solid var(--border); border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+    tr.data-row:hover td { background: var(--surface-hover); }
 
-    .plat-cell { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; white-space: nowrap; }
     .mono-badge {
-      width: 22px; height: 22px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.65rem; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      border: 1px solid;
+      width: 26px; height: 26px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #fff;
     }
-    .contest-name { font-weight: 500; color: var(--text); }
-    .live-pill {
-      display: inline-flex; align-items: center; gap: 5px; font-size: 0.68rem; font-weight: 600;
-      color: var(--live); border: 1px solid rgba(16,185,129,0.4); background: rgba(16,185,129,0.1);
-      padding: 1px 6px; border-radius: 4px; margin-right: 6px; vertical-align: middle;
+    .live-badge {
+      font-size: 0.65rem; font-weight: 700; color: var(--live); background: rgba(16,185,129,0.14);
+      border: 1px solid rgba(16,185,129,0.4); padding: 1px 6px; border-radius: 4px; margin-left: 8px;
     }
-    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--live); animation: pulse 1.6s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-    .progress-track {
-      height: 3px; width: 100%; max-width: 260px; background: var(--border);
-      border-radius: 99px; overflow: hidden; margin-top: 5px;
-    }
-    .progress-fill { height: 100%; background: var(--live); }
-
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; white-space: nowrap; }
-    .muted { color: var(--muted); }
     .soon { color: var(--soon); font-weight: 600; }
-    .live-txt { color: var(--live); font-weight: 600; }
-    .act-cell { display: flex; gap: 6px; justify-content: flex-end; white-space: nowrap; }
-    .btn-sm { padding: 4px 8px; font-size: 0.75rem; }
 
-    .empty-row td { text-align: center; padding: 44px 16px; color: var(--muted); }
-    .footer-hints {
-      margin-top: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-      font-size: 0.75rem; color: var(--muted);
+    .live-progress { display: flex; flex-direction: column; gap: 3px; min-width: 150px; }
+    .lp-top { display: flex; align-items: center; gap: 8px; }
+    .lp-track { flex: 1; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .lp-fill { height: 100%; background: var(--live); border-radius: 999px; }
+    .lp-pct { font-size: 0.72rem; color: var(--muted); font-family: monospace; }
+    .lp-sub { font-size: 0.72rem; color: var(--muted); }
+
+    .row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+    .icon-btn {
+      width: 28px; height: 28px; padding: 0; justify-content: center; border-radius: 6px;
+      background: transparent; border: 1px solid transparent; color: var(--muted); font-size: 0.85rem;
     }
+    .icon-btn:hover { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .icon-btn.starred { color: var(--soon); }
+
+    /* Calendar & Analytics Views */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .cal-col { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; min-height: 220px; }
+    .cal-day { font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .cal-item {
+      display: block; text-decoration: none; color: var(--text); background: var(--surface-2);
+      border-left: 3px solid var(--accent); border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: 0.74rem;
+    }
+    .cal-item:hover { background: var(--surface-hover); }
+    .analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .stat-val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; font-family: ui-monospace, monospace; }
+
+    /* Shortcuts Popover */
+    .shortcuts-pop {
+      position: fixed; top: 62px; right: 18px; width: 230px; background: var(--surface);
+      border: 1px solid var(--border-strong); border-radius: 10px; padding: 12px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45); display: none; z-index: 60;
+    }
+    .shortcuts-pop.open { display: block; }
+    .sc-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.8rem; margin-bottom: 8px; }
+    .sc-row { display: flex; align-items: center; gap: 10px; font-size: 0.76rem; color: var(--muted); padding: 4px 0; }
 
     /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none;
-      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      align-items: center; justify-content: center; padding: 16px; z-index: 70;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 18px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; padding: 18px;
     }
-    .modal h2 { margin: 0 0 12px; font-size: 1rem; }
+    .modal h3 { margin: 0 0 12px; font-size: 1rem; }
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
-    .field input, .field select { width: 100%; }
+    .field input, .field select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 7px 10px; border-radius: 7px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-    .preview-box {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
-      padding: 8px; font-size: 0.76rem; margin-top: 8px; max-height: 150px; overflow-y: auto;
+    .err-msg { color: var(--danger); font-size: 0.78rem; margin-top: 4px; }
+
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .cal-grid { grid-template-columns: 1fr; }
     }
-    .platform-manage-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 0; border-bottom: 1px solid var(--border);
-    }
-    .platform-manage-row:last-child { border-bottom: none; }
-    .err-msg { color: var(--danger); font-size: 0.78rem; margin-top: 6px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div class="title-group">
-        <h1>Contest Tracker</h1>
-        <span class="meta" id="syncMeta">Loading...</span>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">&lt;/&gt;</span>
+        <span>Contest Tracker</span>
+        <span class="pro-badge">Pro</span>
       </div>
-      <div class="actions">
-        <button id="syncBtn" class="primary" onclick="syncNow()">↻ Sync <kbd>R</kbd></button>
-        <button id="copyBtn" onclick="copySchedule()">Copy Week</button>
-        <button id="themeBtn" onclick="toggleTheme()" title="Toggle Light/Dark (T)">◐</button>
-        <button class="admin-only" onclick="openModal('addModal')">+ Add Platform</button>
-        <button class="admin-only" onclick="openPlatformsModal()">Platforms</button>
-        <button id="adminLoginBtn" onclick="openModal('adminModal')">🔒 Admin</button>
-        <button id="adminLogoutBtn" class="admin-only" onclick="adminLogout()">🔓 Logout</button>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="search" placeholder="Search contests... (Press /)" oninput="renderActiveView()" />
       </div>
-    </div>
+      <div class="top-actions">
+        <button id="syncBtn" onclick="syncNow()">↻ Sync</button>
+        <button onclick="toggleShortcuts()">⌨ Shortcuts</button>
+        <button class="theme-switch" onclick="toggleTheme()" title="Toggle Theme (T)">☀ / 🌙</button>
+        <button id="avatarBtn" class="avatar-btn" onclick="openAdminOrSettings()" title="Admin / Settings">🔒</button>
+      </div>
+    </header>
 
-    <div class="toolbar">
-      <div class="pills" id="platformPills"></div>
-      <div class="right-tools">
-        <select id="timeFilter" onchange="renderTable()">
-          <option value="all">All Upcoming</option>
-          <option value="live">Live Now</option>
-          <option value="24h">Next 24h</option>
-          <option value="7d">Next 7 Days</option>
-        </select>
-        <div class="search-box">
-          <input id="searchInput" type="search" placeholder="Filter contests..." oninput="renderTable()" />
-          <kbd>/</kbd>
+    <div class="main-layout">
+      <aside class="sidebar">
+        <div>
+          <nav class="nav-list">
+            <button class="nav-item active" data-view="contests" onclick="switchView('contests')">▤ Contests</button>
+            <button class="nav-item" data-view="calendar" onclick="switchView('calendar')">📅 Calendar</button>
+            <button class="nav-item" data-view="analytics" onclick="switchView('analytics')">📊 Analytics</button>
+            <button class="nav-item" data-view="settings" onclick="switchView('settings')">⚙ Settings</button>
+          </nav>
+
+          <div class="side-section">
+            <div class="side-label">Platforms</div>
+            <div id="sidebarPlatforms"></div>
+          </div>
         </div>
-      </div>
-    </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th class="sortable" onclick="setSort('platform')">Platform <span id="sort-platform"></span></th>
-            <th class="sortable" onclick="setSort('title')">Contest <span id="sort-title"></span></th>
-            <th class="sortable" onclick="setSort('start_utc')">Starts (Local) <span id="sort-start_utc">↑</span></th>
-            <th class="sortable" onclick="setSort('duration_sec')">Duration <span id="sort-duration_sec"></span></th>
-            <th>Time Left</th>
-            <th style="text-align:right;">Action</th>
-          </tr>
-        </thead>
-        <tbody id="contestBody"></tbody>
-      </table>
-    </div>
+        <div>
+          <div class="week-card">
+            <div class="wc-title">📊 This Week</div>
+            <div class="wc-sub" id="weekSummary">0 contests · 0h 00m</div>
+          </div>
+          <div class="side-hints">
+            <span><kbd>/</kbd> Search</span>
+            <span><kbd>R</kbd> Sync</span>
+          </div>
+        </div>
+      </aside>
 
-    <div class="footer-hints">
-      <span>Auto-syncs every 6h · Times shown in your local timezone</span>
-      <span>Shortcuts: <kbd>/</kbd> Search · <kbd>R</kbd> Sync · <kbd>T</kbd> Theme</span>
+      <main class="content">
+        <!-- Contests / Table & Calendar View -->
+        <div id="view-contests">
+          <div class="content-header">
+            <div class="content-title">
+              <h2>Contests</h2>
+              <span class="content-sub" id="syncMeta">Loading...</span>
+            </div>
+            <div class="seg-toggle">
+              <button class="seg-btn active" id="segTable" onclick="switchView('contests')">▤ Table</button>
+              <button class="seg-btn" id="segCal" onclick="switchView('calendar')">📅 Calendar</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="pill-tabs" id="timeTabs">
+              <button class="pill-tab active" onclick="setTimeTab('all', this)">All</button>
+              <button class="pill-tab" onclick="setTimeTab('live', this)">Live</button>
+              <button class="pill-tab" onclick="setTimeTab('today', this)">Today</button>
+              <button class="pill-tab" onclick="setTimeTab('week', this)">This Week</button>
+              <button class="pill-tab" onclick="setTimeTab('later', this)">Later</button>
+            </div>
+            <div class="dropdowns">
+              <select id="platformDropdown" onchange="renderActiveView()">
+                <option value="all">Platform: All</option>
+              </select>
+              <select id="starFilter" onchange="renderActiveView()">
+                <option value="all">Status: All</option>
+                <option value="starred">Starred Only ★</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="tableContainer" class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th onclick="setSort('platform')">Platform ↕</th>
+                  <th onclick="setSort('title')">Contest ↕</th>
+                  <th onclick="setSort('start_utc')">Starts ↕</th>
+                  <th onclick="setSort('duration_sec')">Duration ↕</th>
+                  <th onclick="setSort('start_utc')">Time Left ↕</th>
+                  <th style="text-align:right;"></th>
+                </tr>
+              </thead>
+              <tbody id="contestBody"></tbody>
+            </table>
+          </div>
+
+          <div id="calendarContainer" style="display:none;">
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+        </div>
+
+        <!-- Analytics View -->
+        <div id="view-analytics" style="display:none;">
+          <div class="content-header">
+            <div class="content-title"><h2>Analytics</h2><span class="content-sub">Upcoming contest breakdown</span></div>
+          </div>
+          <div class="analytics-grid" id="analyticsGrid"></div>
+        </div>
+
+        <!-- Settings / Admin View -->
+        <div id="view-settings" style="display:none;">
+          <div class="content-header">
+            <div class="content-title"><h2>Settings & Admin</h2><span class="content-sub">Manage platforms & share schedule</span></div>
+          </div>
+          <div class="stat-card" style="max-width:560px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <div>
+                <strong>Share With Classmates</strong>
+                <div class="content-sub">Copy this week's contests formatted for WhatsApp/Discord</div>
+              </div>
+              <button id="copyWeekBtn" onclick="copySchedule()">📋 Copy Week</button>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+            <div id="adminLockedBox">
+              <strong>Admin Lock</strong>
+              <p class="content-sub" style="margin:4px 0 10px;">Unlock with your Admin PIN to add or remove platforms.</p>
+              <button onclick="openModal('adminModal')">🔒 Unlock Admin</button>
+            </div>
+            <div id="adminUnlockedBox" style="display:none;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <strong style="color:var(--live)">🔓 Admin Unlocked</strong>
+                <div style="display:flex;gap:8px;">
+                  <button onclick="openModal('addModal')">+ Add Platform</button>
+                  <button onclick="adminLogout()">Logout</button>
+                </div>
+              </div>
+              <div id="adminPlatformsList"></div>
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
   </div>
 
-  <!-- Admin Login Modal -->
+  <!-- Keyboard Shortcuts Popover -->
+  <div class="shortcuts-pop" id="shortcutsPop">
+    <div class="sc-head"><span>Keyboard Shortcuts</span><button class="icon-btn" onclick="toggleShortcuts()">✕</button></div>
+    <div class="sc-row"><kbd>/</kbd> <span>Search contests</span></div>
+    <div class="sc-row"><kbd>R</kbd> <span>Sync / Refresh</span></div>
+    <div class="sc-row"><kbd>C</kbd> <span>Go to Calendar</span></div>
+    <div class="sc-row"><kbd>T</kbd> <span>Toggle Theme</span></div>
+    <div class="sc-row"><kbd>?</kbd> <span>Show Shortcuts</span></div>
+  </div>
+
+  <!-- Admin Modal -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal" style="max-width:360px;">
-      <h2>Admin Unlock</h2>
-      <p style="font-size:0.8rem;color:var(--muted);margin-top:0;">
-        Enter your Admin PIN to manage contest platforms.
-      </p>
+      <h3>Admin Unlock</h3>
       <div class="field">
         <label>Admin PIN</label>
         <input id="adminPinInput" type="password" placeholder="Enter PIN..." onkeydown="if(event.key==='Enter') adminLogin()" />
@@ -250,7 +414,7 @@
       </div>
       <div class="modal-footer">
         <button onclick="closeModal('adminModal')">Cancel</button>
-        <button class="primary" onclick="adminLogin()">Unlock</button>
+        <button onclick="adminLogin()" style="background:var(--accent);color:#fff;border-color:var(--accent);">Unlock</button>
       </div>
     </div>
   </div>
@@ -258,100 +422,49 @@
   <!-- Add Custom Platform Modal -->
   <div class="modal-backdrop" id="addModal">
     <div class="modal">
-      <h2>Add Custom Platform</h2>
+      <h3>Add Custom Platform</h3>
       <div class="grid-2">
+        <div class="field"><label>Name</label><input id="cpName" placeholder="e.g. HackerEarth" /></div>
         <div class="field">
-          <label>Platform Name</label>
-          <input id="cpName" placeholder="e.g. HackerEarth" />
-        </div>
-        <div class="field">
-          <label>Connector Type</label>
+          <label>Type</label>
           <select id="cpType" onchange="updateCustomFields()">
             <option value="json">JSON API</option>
-            <option value="html">HTML Page (CSS Selectors)</option>
-            <option value="ics">iCal (.ics) Calendar</option>
-            <option value="rss">RSS / Atom Feed</option>
+            <option value="html">HTML Page (CSS)</option>
+            <option value="ics">iCal (.ics)</option>
+            <option value="rss">RSS / Atom</option>
           </select>
         </div>
       </div>
       <div class="grid-2">
-        <div class="field">
-          <label>Source URL</label>
-          <input id="cpUrl" placeholder="https://..." />
-        </div>
-        <div class="field">
-          <label>Badge Color</label>
-          <input id="cpColor" type="color" value="#06b6d4" />
-        </div>
+        <div class="field"><label>Source URL</label><input id="cpUrl" placeholder="https://..." /></div>
+        <div class="field"><label>Color</label><input id="cpColor" type="color" value="#06b6d4" /></div>
       </div>
-
       <div id="jsonFields">
         <div class="grid-2">
-          <div class="field">
-            <label>Items JSON Path (blank if root array)</label>
-            <input id="cpItemsPath" placeholder="e.g. data.contests" />
-          </div>
-          <div class="field">
-            <label>Title Field</label>
-            <input id="cpTitleField" value="title" />
-          </div>
+          <div class="field"><label>Items Path</label><input id="cpItemsPath" placeholder="data.contests" /></div>
+          <div class="field"><label>Title Field</label><input id="cpTitleField" value="title" /></div>
         </div>
         <div class="grid-2">
-          <div class="field">
-            <label>Start Time Field</label>
-            <input id="cpStartField" value="start_time" />
-          </div>
-          <div class="field">
-            <label>URL Field</label>
-            <input id="cpUrlField" value="url" />
-          </div>
+          <div class="field"><label>Start Time Field</label><input id="cpStartField" value="start_time" /></div>
+          <div class="field"><label>URL Field</label><input id="cpUrlField" value="url" /></div>
         </div>
-        <div class="field">
-          <label>Duration Field (optional, seconds/min/HH:MM)</label>
-          <input id="cpDurationField" placeholder="duration" />
-        </div>
+        <div class="field"><label>Duration Field (optional)</label><input id="cpDurationField" placeholder="duration" /></div>
       </div>
-
       <div id="htmlFields" style="display:none;">
         <div class="grid-2">
-          <div class="field">
-            <label>Row Selector</label>
-            <input id="cpRowSel" value="tr" />
-          </div>
-          <div class="field">
-            <label>Title Selector</label>
-            <input id="cpTitleSel" value="a" />
-          </div>
+          <div class="field"><label>Row Selector</label><input id="cpRowSel" value="tr" /></div>
+          <div class="field"><label>Title Selector</label><input id="cpTitleSel" value="a" /></div>
         </div>
         <div class="grid-2">
-          <div class="field">
-            <label>Time Selector</label>
-            <input id="cpTimeSel" value="time" />
-          </div>
-          <div class="field">
-            <label>Link Selector (optional)</label>
-            <input id="cpLinkSel" placeholder="defaults to Title / a" />
-          </div>
+          <div class="field"><label>Time Selector</label><input id="cpTimeSel" value="time" /></div>
+          <div class="field"><label>Link Selector</label><input id="cpLinkSel" placeholder="a" /></div>
         </div>
       </div>
-
-      <div id="testPreview" class="preview-box" style="display:none;"></div>
-
+      <div id="testPreview" style="font-size:0.78rem;margin-top:8px;"></div>
       <div class="modal-footer">
         <button onclick="closeModal('addModal')">Cancel</button>
-        <button onclick="testCustomPlatform()">Test Fetch</button>
-        <button class="primary" onclick="saveCustomPlatform()">Save Platform</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Manage Platforms Modal -->
-  <div class="modal-backdrop" id="platformsModal">
-    <div class="modal">
-      <h2>Manage Platforms</h2>
-      <div id="platformsManageList"></div>
-      <div class="modal-footer">
-        <button class="primary" onclick="closeModal('platformsModal')">Done</button>
+        <button onclick="testCustomPlatform()">Test</button>
+        <button onclick="saveCustomPlatform()" style="background:var(--accent);color:#fff;border-color:var(--accent);">Save</button>
       </div>
     </div>
   </div>
@@ -359,32 +472,38 @@
   <script>
     const TOKEN_KEY = "contest_tracker_admin_token";
     const THEME_KEY = "contest_tracker_theme";
+    const STAR_KEY = "contest_tracker_stars";
+
     let state = {
       contests: [],
-      statuses: {},
-      synced_at_utc: null,
       platforms: { builtin: {}, custom: [] },
-      activePlatform: "all",
+      synced_at_utc: null,
+      checkedPlatforms: new Set(),
+      stars: new Set(JSON.parse(localStorage.getItem(STAR_KEY) || "[]")),
+      view: "contests", // contests | calendar | analytics | settings
+      timeTab: "all",
       sortKey: "start_utc",
       sortAsc: true,
+      isAdmin: false,
     };
 
-    // Theme
-    function applyTheme(t) {
-      document.documentElement.setAttribute("data-theme", t);
-      localStorage.setItem(THEME_KEY, t);
-    }
-    function toggleTheme() {
-      const cur = document.documentElement.getAttribute("data-theme") || "dark";
-      applyTheme(cur === "dark" ? "light" : "dark");
-    }
+    function applyTheme(t) { document.documentElement.setAttribute("data-theme", t); localStorage.setItem(THEME_KEY, t); }
+    function toggleTheme() { applyTheme((document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark"); }
     applyTheme(localStorage.getItem(THEME_KEY) || "dark");
 
-    // Admin Auth
+    function toggleShortcuts() { document.getElementById("shortcutsPop").classList.toggle("open"); }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
     function getAdminToken() { return sessionStorage.getItem(TOKEN_KEY) || ""; }
-    function setAdminMode(enabled) {
-      document.body.classList.toggle("is-admin", enabled);
-      document.getElementById("adminLoginBtn").style.display = enabled ? "none" : "inline-flex";
+    function setAdminMode(ok) {
+      state.isAdmin = ok;
+      const btn = document.getElementById("avatarBtn");
+      btn.textContent = ok ? "O" : "🔒";
+      btn.classList.toggle("unlocked", ok);
+      document.getElementById("adminLockedBox").style.display = ok ? "none" : "block";
+      document.getElementById("adminUnlockedBox").style.display = ok ? "block" : "none";
+      if (ok) renderAdminPlatforms();
     }
     async function checkSavedAdmin() {
       const tok = getAdminToken();
@@ -393,242 +512,320 @@
       if (res.ok) setAdminMode(true);
       else { sessionStorage.removeItem(TOKEN_KEY); setAdminMode(false); }
     }
-    async function adminFetch(url, opts = {}) {
-      const res = await fetch(url, { ...opts, headers: { ...(opts.headers || {}), Authorization: `Bearer ${getAdminToken()}` } });
-      if (res.status === 401) { adminLogout(); openModal("adminModal"); throw new Error("Unauthorized"); }
-      return res;
-    }
     async function adminLogin() {
       const pin = document.getElementById("adminPinInput").value;
-      const errEl = document.getElementById("adminLoginErr");
-      errEl.textContent = "";
+      const err = document.getElementById("adminLoginErr");
+      err.textContent = "";
       const res = await fetch("/api/admin/login", {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin })
       });
       const data = await res.json();
-      if (!res.ok) { errEl.textContent = data.detail || "Invalid PIN"; return; }
+      if (!res.ok) { err.textContent = data.detail || "Invalid PIN"; return; }
       sessionStorage.setItem(TOKEN_KEY, data.token);
       document.getElementById("adminPinInput").value = "";
       setAdminMode(true);
       closeModal("adminModal");
     }
     function adminLogout() { sessionStorage.removeItem(TOKEN_KEY); setAdminMode(false); }
+    async function adminFetch(url, opts = {}) {
+      const res = await fetch(url, { ...opts, headers: { ...(opts.headers || {}), Authorization: `Bearer ${getAdminToken()}` } });
+      if (res.status === 401) { adminLogout(); openModal("adminModal"); throw new Error("Unauthorized"); }
+      return res;
+    }
+    function openAdminOrSettings() { state.isAdmin ? switchView("settings") : openModal("adminModal"); }
 
-    // Helpers
-    function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, s => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[s]));
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
     function monogram(name) {
-      const map = { Codeforces: "CF", LeetCode: "LC", CodeChef: "CC", AtCoder: "AC" };
-      if (map[name]) return map[name];
-      return name.slice(0, 2).toUpperCase();
+      return ({ Codeforces: "CF", LeetCode: "LC", CodeChef: "CC", AtCoder: "AC" }[name] || name.slice(0, 2).toUpperCase());
     }
     function formatDuration(sec) {
       if (!sec) return "—";
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      return h > 0 ? `${h}h ${String(m).padStart(2, "0")}m` : `${m}m`;
+      const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+      return `${h}h ${String(m).padStart(2, "0")}m`;
     }
-    function formatTimeParts(sec) {
-      const d = Math.floor(sec / 86400);
-      const h = Math.floor((sec % 86400) / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const s = sec % 60;
+    function formatParts(sec, withSec = true) {
+      const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
       if (d > 0) return `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m`;
+      if (!withSec) return `${h}h ${String(m).padStart(2, "0")}m`;
       return `${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
     }
-    function formatCountdown(startIso, endIso) {
-      const now = Date.now();
-      const start = new Date(startIso).getTime();
-      const end = new Date(endIso).getTime();
-      if (now >= start && now <= end) {
-        const rem = Math.max(0, Math.floor((end - now) / 1000));
-        const pct = Math.min(100, Math.max(0, ((now - start) / Math.max(1, end - start)) * 100));
-        return { text: `${formatTimeParts(rem)} left`, cls: "live-txt", isLive: true, pct };
-      }
-      if (now > end) return { text: "Ended", cls: "muted", isLive: false, pct: 100 };
-      const diff = Math.floor((start - now) / 1000);
-      return { text: formatTimeParts(diff), cls: diff < 86400 ? "soon" : "", isLive: false, pct: 0 };
-    }
-    function formatLocalDateTime(iso) {
-      return new Date(iso).toLocaleString(undefined, {
-        weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
-      });
+    function formatDateTime(iso) {
+      return new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
     }
     function googleCalUrl(c) {
       const fmt = d => new Date(d).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-      const params = new URLSearchParams({
-        action: "TEMPLATE",
-        text: `[${c.platform}] ${c.title}`,
-        dates: `${fmt(c.start_utc)}/${fmt(c.end_utc)}`,
-        details: `Contest link: ${c.url}`,
-      });
-      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+      return `https://calendar.google.com/calendar/render?${new URLSearchParams({
+        action: "TEMPLATE", text: `[${c.platform}] ${c.title}`, dates: `${fmt(c.start_utc)}/${fmt(c.end_utc)}`, details: c.url
+      })}`;
     }
 
-    function renderSyncMeta() {
-      const el = document.getElementById("syncMeta");
-      if (!state.synced_at_utc) { el.textContent = "not synced"; return; }
-      const mins = Math.max(0, Math.floor((Date.now() - new Date(state.synced_at_utc).getTime()) / 60000));
-      const ago = mins < 1 ? "just now" : mins < 60 ? `${mins}m ago` : `${Math.floor(mins / 60)}h ${mins % 60}m ago`;
-      el.textContent = `synced ${ago} · ${state.contests.length} contests`;
+    function toggleStar(id) {
+      if (state.stars.has(id)) state.stars.delete(id); else state.stars.add(id);
+      localStorage.setItem(STAR_KEY, JSON.stringify([...state.stars]));
+      renderActiveView();
     }
 
-    function renderPills() {
-      const container = document.getElementById("platformPills");
-      const list = [{ id: "all", name: "All", color: "#3b82f6" }];
-      for (const [id, meta] of Object.entries(state.platforms.builtin || {})) {
-        if (meta.enabled !== false) list.push({ id, name: meta.name, color: meta.color });
-      }
-      for (const c of state.platforms.custom || []) {
-        if (c.enabled !== false) list.push({ id: c.id, name: c.name, color: c.color || "#06b6d4" });
-      }
-      container.innerHTML = list.map(p => {
-        const st = state.statuses[p.id];
-        const dotColor = p.id === "all" ? p.color : (st && !st.ok ? "#ef4444" : p.color);
-        return `<button class="pill ${state.activePlatform === p.id ? "active" : ""}" onclick="selectPlatform('${p.id}')">
-          <span class="dot" style="background:${dotColor}"></span>${escapeHtml(p.name)}
-        </button>`;
-      }).join("");
+    function switchView(v) {
+      state.view = v;
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.toggle("active", el.dataset.view === v));
+      document.getElementById("view-contests").style.display = (v === "contests" || v === "calendar") ? "block" : "none";
+      document.getElementById("tableContainer").style.display = v === "contests" ? "block" : "none";
+      document.getElementById("calendarContainer").style.display = v === "calendar" ? "block" : "none";
+      document.getElementById("view-analytics").style.display = v === "analytics" ? "block" : "none";
+      document.getElementById("view-settings").style.display = v === "settings" ? "block" : "none";
+      document.getElementById("segTable").classList.toggle("active", v === "contests");
+      document.getElementById("segCal").classList.toggle("active", v === "calendar");
+      renderActiveView();
     }
-    function selectPlatform(pid) { state.activePlatform = pid; renderPills(); renderTable(); }
 
+    function setTimeTab(tab, el) {
+      state.timeTab = tab;
+      document.querySelectorAll(".pill-tab").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      renderActiveView();
+    }
     function setSort(key) {
       if (state.sortKey === key) state.sortAsc = !state.sortAsc;
       else { state.sortKey = key; state.sortAsc = true; }
-      ["platform", "title", "start_utc", "duration_sec"].forEach(k => {
-        document.getElementById(`sort-${k}`).textContent = k === state.sortKey ? (state.sortAsc ? "↑" : "↓") : "";
-      });
-      renderTable();
+      renderActiveView();
     }
 
-    function getFilteredSorted() {
+    function renderSidebar() {
+      const list = [];
+      for (const [id, m] of Object.entries(state.platforms.builtin || {})) if (m.enabled !== false) list.push({ id, name: m.name, color: m.color });
+      for (const c of state.platforms.custom || []) if (c.enabled !== false) list.push({ id: c.id, name: c.name, color: c.color || "#06b6d4" });
+
+      if (state.checkedPlatforms.size === 0) list.forEach(p => state.checkedPlatforms.add(p.id));
+
+      document.getElementById("sidebarPlatforms").innerHTML = list.map(p => `
+        <label class="plat-check">
+          <input type="checkbox" ${state.checkedPlatforms.has(p.id) ? "checked" : ""} onchange="toggleSidePlat('${p.id}', this.checked)" />
+          <span class="plat-dot" style="background:${p.color}"></span>
+          <span>${escapeHtml(p.name)}</span>
+        </label>
+      `).join("");
+
+      const dd = document.getElementById("platformDropdown");
+      const prev = dd.value;
+      dd.innerHTML = `<option value="all">Platform: All</option>` + list.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("");
+      if ([...dd.options].some(o => o.value === prev)) dd.value = prev;
+
+      // This Week summary
+      const now = Date.now(), weekEnd = now + 7 * 86400 * 1000;
+      const wk = state.contests.filter(c => new Date(c.start_utc).getTime() >= now && new Date(c.start_utc).getTime() <= weekEnd);
+      const totalSec = wk.reduce((a, c) => a + (c.duration_sec || 0), 0);
+      document.getElementById("weekSummary").textContent = `${wk.length} contests · ${formatDuration(totalSec)}`;
+    }
+    function toggleSidePlat(pid, checked) {
+      if (checked) state.checkedPlatforms.add(pid); else state.checkedPlatforms.delete(pid);
+      renderActiveView();
+    }
+
+    function getFiltered() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const tf = document.getElementById("timeFilter").value;
+      const ddPlat = document.getElementById("platformDropdown").value;
+      const starOnly = document.getElementById("starFilter").value === "starred";
       const now = Date.now();
-      const items = state.contests.filter(c => {
-        if (state.activePlatform !== "all" && c.platform_id !== state.activePlatform) return false;
+      const todayEnd = new Date(); todayEnd.setHours(23, 59, 59, 999);
+      const weekEnd = now + 7 * 86400 * 1000;
+
+      return state.contests.filter(c => {
+        if (state.checkedPlatforms.size && !state.checkedPlatforms.has(c.platform_id)) return false;
+        if (ddPlat !== "all" && c.platform_id !== ddPlat) return false;
+        if (starOnly && !state.stars.has(c.id)) return false;
         if (q && !c.title.toLowerCase().includes(q) && !c.platform.toLowerCase().includes(q)) return false;
-        const start = new Date(c.start_utc).getTime();
-        const end = new Date(c.end_utc).getTime();
+        const start = new Date(c.start_utc).getTime(), end = new Date(c.end_utc).getTime();
         if (end < now) return false;
-        if (tf === "live" && !(now >= start && now <= end)) return false;
-        if (tf === "24h" && start - now > 86400 * 1000) return false;
-        if (tf === "7d" && start - now > 7 * 86400 * 1000) return false;
+        if (state.timeTab === "live" && !(now >= start && now <= end)) return false;
+        if (state.timeTab === "today" && !(start >= now && start <= todayEnd.getTime())) return false;
+        if (state.timeTab === "week" && !(start >= now && start <= weekEnd)) return false;
+        if (state.timeTab === "later" && !(start > weekEnd)) return false;
         return true;
-      });
-      items.sort((a, b) => {
+      }).sort((a, b) => {
         const av = a[state.sortKey], bv = b[state.sortKey];
         const cmp = typeof av === "number" ? av - bv : String(av).localeCompare(String(bv));
         return state.sortAsc ? cmp : -cmp;
       });
-      return items;
     }
 
-    function renderTable() {
+    function renderActiveView() {
+      const items = getFiltered();
+      document.getElementById("syncMeta").textContent = `${items.length} upcoming · Auto-sync: 6h`;
+      if (state.view === "contests") renderTable(items);
+      else if (state.view === "calendar") renderCalendar(items);
+      else if (state.view === "analytics") renderAnalytics();
+    }
+
+    function renderTable(items) {
       const body = document.getElementById("contestBody");
-      const items = getFilteredSorted();
       if (!items.length) {
-        body.innerHTML = `<tr class="empty-row"><td colspan="6">No matching upcoming contests. Press <kbd>R</kbd> to sync or adjust filters.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--muted);">No contests match your filters.</td></tr>`;
         return;
       }
-      body.innerHTML = items.map(c => {
-        const cd = formatCountdown(c.start_utc, c.end_utc);
-        return `<tr class="${cd.isLive ? "live-row" : ""}">
-          <td>
-            <span class="plat-cell">
-              <span class="mono-badge" style="color:${c.color};border-color:${c.color}55;background:${c.color}14">${escapeHtml(monogram(c.platform))}</span>
-              ${escapeHtml(c.platform)}
-            </span>
-          </td>
-          <td>
-            ${cd.isLive ? `<span class="live-pill"><span class="live-dot"></span>LIVE</span>` : ""}
-            <span class="contest-name">${escapeHtml(c.title)}</span>
-            ${cd.isLive ? `<div class="progress-track"><div class="progress-fill" style="width:${cd.pct.toFixed(1)}%"></div></div>` : ""}
-          </td>
-          <td class="mono muted">${formatLocalDateTime(c.start_utc)}</td>
-          <td class="mono muted">${formatDuration(c.duration_sec)}</td>
-          <td class="mono countdown-cell ${cd.cls}" data-start="${c.start_utc}" data-end="${c.end_utc}">${cd.text}</td>
-          <td>
-            <div class="act-cell">
-              <a class="btn btn-sm" href="${googleCalUrl(c)}" target="_blank" rel="noopener noreferrer" title="Add to Google Calendar">+ Cal</a>
-              <a class="btn btn-sm" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
-            </div>
-          </td>
-        </tr>`;
-      }).join("");
+      const now = Date.now();
+      const todayEnd = new Date(); todayEnd.setHours(23, 59, 59, 999);
+      const weekEnd = now + 7 * 86400 * 1000;
+
+      const groups = [
+        { key: "live", label: "🟢 Live Now", rows: [] },
+        { key: "today", label: "📅 Today", rows: [] },
+        { key: "week", label: "📅 This Week", rows: [] },
+        { key: "later", label: "📚 Later", rows: [] },
+      ];
+      for (const c of items) {
+        const s = new Date(c.start_utc).getTime(), e = new Date(c.end_utc).getTime();
+        if (now >= s && now <= e) groups[0].rows.push(c);
+        else if (s <= todayEnd.getTime()) groups[1].rows.push(c);
+        else if (s <= weekEnd) groups[2].rows.push(c);
+        else groups[3].rows.push(c);
+      }
+
+      let html = "";
+      for (const g of groups) {
+        if (!g.rows.length) continue;
+        html += `<tr class="group-row"><td colspan="6">${g.label} <span class="content-sub">(${g.rows.length})</span></td></tr>`;
+        for (const c of g.rows) {
+          const s = new Date(c.start_utc).getTime(), e = new Date(c.end_utc).getTime();
+          const isLive = now >= s && now <= e;
+          const remSec = Math.max(0, Math.floor(((isLive ? e : s) - now) / 1000));
+          const pct = isLive ? Math.min(100, Math.max(0, ((now - s) / Math.max(1, e - s)) * 100)) : 0;
+          const starred = state.stars.has(c.id);
+
+          let timeCell = `<span class="mono cd-tick ${remSec < 86400 ? "soon" : ""}" data-start="${c.start_utc}" data-end="${c.end_utc}">${formatParts(remSec)}</span>`;
+          if (isLive) {
+            timeCell = `<div class="live-progress cd-live" data-start="${c.start_utc}" data-end="${c.end_utc}">
+              <div class="lp-top"><div class="lp-track"><div class="lp-fill" style="width:${pct.toFixed(0)}%"></div></div><span class="lp-pct">${pct.toFixed(0)}%</span></div>
+              <div class="lp-sub">${formatParts(remSec, false)} left</div>
+            </div>`;
+          }
+
+          html += `<tr class="data-row">
+            <td><span class="mono-badge" style="background:${c.color}">${escapeHtml(monogram(c.platform))}</span></td>
+            <td><span>${escapeHtml(c.title)}</span>${isLive ? `<span class="live-badge">LIVE</span>` : ""}</td>
+            <td class="mono">${formatDateTime(c.start_utc)}</td>
+            <td class="mono">${formatDuration(c.duration_sec)}</td>
+            <td>${timeCell}</td>
+            <td>
+              <div class="row-actions">
+                <a class="icon-btn" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="Open Contest">↗</a>
+                <a class="icon-btn" href="${googleCalUrl(c)}" target="_blank" rel="noopener noreferrer" title="Add to Google Calendar">📅</a>
+                <button class="icon-btn ${starred ? "starred" : ""}" onclick="toggleStar('${c.id}')" title="Star Contest">${starred ? "★" : "☆"}</button>
+              </div>
+            </td>
+          </tr>`;
+        }
+      }
+      body.innerHTML = html;
     }
 
-    function tickCountdowns() {
-      document.querySelectorAll(".countdown-cell").forEach(el => {
-        const cd = formatCountdown(el.dataset.start, el.dataset.end);
-        el.textContent = cd.text;
-        el.className = `mono countdown-cell ${cd.cls}`;
+    function renderCalendar(items) {
+      const grid = document.getElementById("calGrid");
+      const cols = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(); d.setDate(d.getDate() + i);
+        const dayStr = d.toDateString();
+        const label = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+        const dayItems = items.filter(c => new Date(c.start_utc).toDateString() === dayStr);
+        cols.push(`<div class="cal-col">
+          <div class="cal-day">${label}</div>
+          ${dayItems.length ? dayItems.map(c => `<a class="cal-item" style="border-left-color:${c.color}" href="${escapeHtml(c.url)}" target="_blank">
+            <strong>${escapeHtml(monogram(c.platform))}</strong> · ${new Date(c.start_utc).toLocaleTimeString(undefined, {hour:"2-digit",minute:"2-digit"})}<br/>
+            ${escapeHtml(c.title)}
+          </a>`).join("") : `<span class="content-sub">No contests</span>`}
+        </div>`);
+      }
+      grid.innerHTML = cols.join("");
+    }
+
+    function renderAnalytics() {
+      const counts = {};
+      for (const c of state.contests) {
+        counts[c.platform] = (counts[c.platform] || { count: 0, sec: 0, color: c.color });
+        counts[c.platform].count++;
+        counts[c.platform].sec += c.duration_sec || 0;
+      }
+      document.getElementById("analyticsGrid").innerHTML = Object.entries(counts).map(([name, info]) => `
+        <div class="stat-card" style="border-top:3px solid ${info.color}">
+          <div class="content-sub">${escapeHtml(name)}</div>
+          <div class="stat-val">${info.count}</div>
+          <div class="content-sub">${formatDuration(info.sec)} total contest time</div>
+        </div>
+      `).join("");
+    }
+
+    function tick() {
+      const now = Date.now();
+      document.querySelectorAll(".cd-tick").forEach(el => {
+        const s = new Date(el.dataset.start).getTime();
+        const rem = Math.max(0, Math.floor((s - now) / 1000));
+        el.textContent = formatParts(rem);
+        el.className = `mono cd-tick ${rem < 86400 ? "soon" : ""}`;
       });
     }
 
     async function copySchedule() {
-      const now = Date.now();
-      const week = state.contests.filter(c => new Date(c.start_utc).getTime() - now <= 7 * 86400 * 1000 && new Date(c.end_utc).getTime() >= now);
-      const lines = week.map(c => `• [${c.platform}] ${c.title}\n  ${formatLocalDateTime(c.start_utc)} (${formatDuration(c.duration_sec)}) → ${c.url}`);
-      const text = lines.length ? `Upcoming Contests (Next 7 Days):\n\n${lines.join("\n\n")}` : "No contests in the next 7 days.";
-      await navigator.clipboard.writeText(text);
-      const btn = document.getElementById("copyBtn");
-      btn.textContent = "Copied ✓";
-      setTimeout(() => btn.textContent = "Copy Week", 1600);
+      const now = Date.now(), weekEnd = now + 7 * 86400 * 1000;
+      const wk = state.contests.filter(c => new Date(c.start_utc).getTime() <= weekEnd && new Date(c.end_utc).getTime() >= now);
+      const txt = wk.map(c => `• [${c.platform}] ${c.title} — ${formatDateTime(c.start_utc)} (${c.url})`).join("\n");
+      await navigator.clipboard.writeText(txt || "No upcoming contests this week.");
+      const b = document.getElementById("copyWeekBtn");
+      b.textContent = "Copied ✓"; setTimeout(() => b.textContent = "📋 Copy Week", 1500);
     }
 
     async function loadAll() {
       const [cRes, pRes] = await Promise.all([fetch("/api/contests"), fetch("/api/platforms")]);
       const cData = await cRes.json();
-      const pData = await pRes.json();
-      if (cData) {
-        state.contests = cData.contests || [];
-        state.statuses = cData.statuses || {};
-        state.synced_at_utc = cData.synced_at_utc;
-      }
-      state.platforms = pData;
-      renderSyncMeta();
-      renderPills();
-      renderTable();
+      state.contests = cData.contests || [];
+      state.synced_at_utc = cData.synced_at_utc;
+      state.platforms = await pRes.json();
+      renderSidebar();
+      renderActiveView();
+      if (state.isAdmin) renderAdminPlatforms();
     }
 
     async function syncNow() {
       const btn = document.getElementById("syncBtn");
-      btn.disabled = true;
-      btn.textContent = "Syncing...";
+      btn.disabled = true; btn.textContent = "Syncing...";
       try {
         const res = await fetch("/api/sync", { method: "POST" });
         const data = await res.json();
         state.contests = data.contests || [];
-        state.statuses = data.statuses || {};
         state.synced_at_utc = data.synced_at_utc;
-        renderSyncMeta();
-        renderPills();
-        renderTable();
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = "↻ Sync <kbd>R</kbd>";
-      }
+        renderSidebar();
+        renderActiveView();
+      } finally { btn.disabled = false; btn.textContent = "↻ Sync"; }
     }
 
-    // Keyboard shortcuts
-    document.addEventListener("keydown", e => {
-      const tag = document.activeElement?.tagName;
-      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
-        if (e.key === "Escape") document.activeElement.blur();
-        return;
+    function renderAdminPlatforms() {
+      const el = document.getElementById("adminPlatformsList");
+      const rows = [];
+      for (const [id, m] of Object.entries(state.platforms.builtin || {})) {
+        rows.push(`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)">
+          <span>${escapeHtml(m.name)}</span>
+          <input type="checkbox" ${m.enabled !== false ? "checked" : ""} onchange="togglePlatform('${id}', this.checked)" />
+        </div>`);
       }
-      if (e.key === "/") { e.preventDefault(); document.getElementById("searchInput").focus(); }
-      else if (e.key.toLowerCase() === "r") syncNow();
-      else if (e.key.toLowerCase() === "t") toggleTheme();
-    });
-
-    // Modals
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+      for (const c of state.platforms.custom || []) {
+        rows.push(`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)">
+          <span>${escapeHtml(c.name)} <small class="content-sub">(${c.type})</small></span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="checkbox" ${c.enabled !== false ? "checked" : ""} onchange="togglePlatform('${c.id}', this.checked)" />
+            <button onclick="deleteCustom('${c.id}')" style="padding:2px 8px;color:var(--danger);">Delete</button>
+          </div>
+        </div>`);
+      }
+      el.innerHTML = rows.join("");
+    }
+    async function togglePlatform(pid, enabled) {
+      await adminFetch("/api/platforms/toggle", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({platform_id: pid, enabled}) });
+      await loadAll();
+    }
+    async function deleteCustom(pid) {
+      await adminFetch(`/api/platforms/custom/${pid}`, { method: "DELETE" });
+      await loadAll();
+    }
     function updateCustomFields() {
       const t = document.getElementById("cpType").value;
       document.getElementById("jsonFields").style.display = t === "json" ? "block" : "none";
@@ -636,79 +833,41 @@
     }
     function readCustomForm() {
       return {
-        name: document.getElementById("cpName").value.trim(),
-        type: document.getElementById("cpType").value,
-        url: document.getElementById("cpUrl").value.trim(),
-        color: document.getElementById("cpColor").value,
-        items_path: document.getElementById("cpItemsPath").value.trim(),
-        title_field: document.getElementById("cpTitleField").value.trim(),
-        start_field: document.getElementById("cpStartField").value.trim(),
-        url_field: document.getElementById("cpUrlField").value.trim(),
-        duration_field: document.getElementById("cpDurationField").value.trim(),
-        row_selector: document.getElementById("cpRowSel").value.trim(),
-        title_selector: document.getElementById("cpTitleSel").value.trim(),
-        time_selector: document.getElementById("cpTimeSel").value.trim(),
+        name: document.getElementById("cpName").value.trim(), type: document.getElementById("cpType").value,
+        url: document.getElementById("cpUrl").value.trim(), color: document.getElementById("cpColor").value,
+        items_path: document.getElementById("cpItemsPath").value.trim(), title_field: document.getElementById("cpTitleField").value.trim(),
+        start_field: document.getElementById("cpStartField").value.trim(), url_field: document.getElementById("cpUrlField").value.trim(),
+        duration_field: document.getElementById("cpDurationField").value.trim(), row_selector: document.getElementById("cpRowSel").value.trim(),
+        title_selector: document.getElementById("cpTitleSel").value.trim(), time_selector: document.getElementById("cpTimeSel").value.trim(),
         link_selector: document.getElementById("cpLinkSel").value.trim(),
       };
     }
     async function testCustomPlatform() {
-      const box = document.getElementById("testPreview");
-      box.style.display = "block"; box.textContent = "Testing...";
-      const res = await adminFetch("/api/platforms/test", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(readCustomForm())
-      });
+      const box = document.getElementById("testPreview"); box.textContent = "Testing...";
+      const res = await adminFetch("/api/platforms/test", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(readCustomForm()) });
       const data = await res.json();
-      if (!data.ok) { box.innerHTML = `<span style="color:var(--danger)">Error: ${escapeHtml(data.error)}</span>`; return; }
-      box.innerHTML = `<div style="color:var(--live);margin-bottom:4px;">Found ${data.count} contests:</div>` +
-        data.sample.map(s => `<div>• ${escapeHtml(s.title)} (${formatLocalDateTime(s.start_utc)})</div>`).join("");
+      box.innerHTML = data.ok ? `<span style="color:var(--live)">Found ${data.count} contests!</span>` : `<span style="color:var(--danger)">${escapeHtml(data.error)}</span>`;
     }
     async function saveCustomPlatform() {
       const payload = readCustomForm();
-      if (!payload.name || !payload.url) return alert("Name and URL are required.");
-      await adminFetch("/api/platforms/custom", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
-      });
-      closeModal("addModal");
-      await syncNow();
-      await loadAll();
+      if (!payload.name || !payload.url) return alert("Name and URL required");
+      await adminFetch("/api/platforms/custom", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(payload) });
+      closeModal("addModal"); await syncNow(); await loadAll();
     }
-    function openPlatformsModal() {
-      const el = document.getElementById("platformsManageList");
-      const rows = [];
-      for (const [id, meta] of Object.entries(state.platforms.builtin || {})) {
-        rows.push(`<div class="platform-manage-row">
-          <span><span class="dot" style="background:${meta.color};margin-right:8px;"></span>${escapeHtml(meta.name)}</span>
-          <input type="checkbox" ${meta.enabled !== false ? "checked" : ""} onchange="togglePlatform('${id}', this.checked)" />
-        </div>`);
-      }
-      for (const c of state.platforms.custom || []) {
-        rows.push(`<div class="platform-manage-row">
-          <span><span class="dot" style="background:${c.color};margin-right:8px;"></span>${escapeHtml(c.name)} <small class="muted">(${c.type})</small></span>
-          <div style="display:flex;gap:10px;align-items:center;">
-            <input type="checkbox" ${c.enabled !== false ? "checked" : ""} onchange="togglePlatform('${c.id}', this.checked)" />
-            <button onclick="deleteCustom('${c.id}')" style="padding:3px 8px;color:var(--danger);">Delete</button>
-          </div>
-        </div>`);
-      }
-      el.innerHTML = rows.join("");
-      openModal("platformsModal");
-    }
-    async function togglePlatform(pid, enabled) {
-      await adminFetch("/api/platforms/toggle", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ platform_id: pid, enabled })
-      });
-      await loadAll();
-    }
-    async function deleteCustom(pid) {
-      await adminFetch(`/api/platforms/custom/${pid}`, { method: "DELETE" });
-      await loadAll();
-      openPlatformsModal();
-    }
+
+    document.addEventListener("keydown", e => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "SELECT") { if (e.key === "Escape") document.activeElement.blur(); return; }
+      if (e.key === "/") { e.preventDefault(); document.getElementById("searchInput").focus(); }
+      else if (e.key.toLowerCase() === "r") syncNow();
+      else if (e.key.toLowerCase() === "c") switchView("calendar");
+      else if (e.key.toLowerCase() === "t") toggleTheme();
+      else if (e.key === "?") toggleShortcuts();
+    });
 
     checkSavedAdmin();
     loadAll();
-    setInterval(tickCountdowns, 1000);
-    setInterval(renderSyncMeta, 60000);
+    setInterval(tick, 1000);
   </script>
 </body>
 </html>
