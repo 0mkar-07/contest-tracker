@@ -193,7 +193,15 @@
     .lp-pct { font-size: 0.72rem; color: var(--muted); font-family: monospace; }
     .lp-sub { font-size: 0.72rem; color: var(--muted); }
 
-    .row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+    .row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+    .open-btn {
+      padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 500;
+      background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .open-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .contest-link { color: var(--text); text-decoration: none; }
+    .contest-link:hover { text-decoration: underline; }
     .icon-btn {
       width: 28px; height: 28px; padding: 0; justify-content: center; border-radius: 6px;
       background: transparent; border: 1px solid transparent; color: var(--muted); font-size: 0.85rem;
@@ -703,15 +711,15 @@
 
           html += `<tr class="data-row">
             <td><span class="mono-badge" style="background:${c.color}">${escapeHtml(monogram(c.platform))}</span></td>
-            <td><span>${escapeHtml(c.title)}</span>${isLive ? `<span class="live-badge">LIVE</span>` : ""}</td>
+            <td><a class="contest-link" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.title)}</a>${isLive ? `<span class="live-badge">LIVE</span>` : ""}</td>
             <td class="mono">${formatDateTime(c.start_utc)}</td>
             <td class="mono">${formatDuration(c.duration_sec)}</td>
             <td>${timeCell}</td>
             <td>
               <div class="row-actions">
-                <a class="icon-btn" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="Open Contest">↗</a>
                 <a class="icon-btn" href="${googleCalUrl(c)}" target="_blank" rel="noopener noreferrer" title="Add to Google Calendar">📅</a>
                 <button class="icon-btn ${starred ? "starred" : ""}" onclick="toggleStar('${c.id}')" title="Star Contest">${starred ? "★" : "☆"}</button>
+                <a class="open-btn" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
               </div>
             </td>
           </tr>`;
