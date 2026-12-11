@@ -252,6 +252,131 @@
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
     .err-msg { color: var(--danger); font-size: 0.78rem; margin-top: 4px; }
 
+    /* Linear-style Practice Queue */
+    .pq-strips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .pq-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      padding: 7px 12px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.77rem;
+    }
+    .pq-strip-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .pq-strip-item { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); }
+    .pq-strip-item strong { color: var(--text); font-family: ui-monospace, monospace; font-size: 0.79rem; }
+    .pq-strip-sep { width: 1px; height: 13px; background: var(--border); }
+
+    .resume-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 12px; margin-bottom: 12px; background: rgba(16, 185, 129, 0.07);
+      border: 1px solid rgba(16, 185, 129, 0.35); border-left: 3px solid var(--live);
+      border-radius: 8px; font-size: 0.8rem;
+    }
+    .resume-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .resume-chip {
+      padding: 3px 8px; border-radius: 5px; font-size: 0.74rem; background: var(--surface);
+      border: 1px solid var(--border); color: var(--text); cursor: pointer;
+    }
+    .resume-chip:hover { border-color: var(--live); }
+
+    .pq-section { margin-bottom: 14px; }
+    .pq-sec-head {
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+      padding: 6px 10px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 7px; font-weight: 600; font-size: 0.78rem; margin-bottom: 6px; user-select: none;
+    }
+    .pq-sec-head:hover { background: var(--surface-hover); }
+    .pq-sec-head.continue { border-left: 3px solid var(--live); }
+    .pq-sec-head.must-do { border-left: 3px solid var(--soon); }
+    .pq-sec-head.recommended { border-left: 3px solid var(--accent); }
+    .pq-sec-head.stretch { border-left: 3px solid #a855f7; }
+
+    .pq-list { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); overflow: visible; }
+    .pq-row {
+      display: grid; grid-template-columns: 34px minmax(180px, 2.2fr) minmax(150px, 1.4fr) 90px minmax(120px, 1.2fr) 56px 96px 36px;
+      align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--border);
+      cursor: pointer; transition: background 0.1s; position: relative;
+    }
+    .pq-row:last-child { border-bottom: none; }
+    .pq-row:hover { background: var(--surface-hover); }
+    .pq-row.selected { background: var(--accent-soft); outline: 1px solid rgba(99,102,241,0.45); outline-offset: -1px; }
+    .pq-row-title { font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pq-row-contest { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pq-row-tags { display: flex; gap: 4px; overflow: hidden; }
+    .tag-pill { font-size: 0.68rem; padding: 1px 6px; border-radius: 4px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
+    .diff-badge { font-size: 0.68rem; font-weight: 600; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border); white-space: nowrap; text-align: center; }
+    .diff-Easy { color: #34d399; border-color: rgba(16,185,129,0.35); }
+    .diff-Medium { color: #fbbf24; border-color: rgba(245,158,11,0.35); }
+    .diff-Hard { color: #f87171; border-color: rgba(239,68,68,0.35); }
+    .diff-Unknown { color: var(--muted); }
+    .pq-score-num { font-family: ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; color: #818cf8; text-align: right; }
+    .status-chip { font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; text-align: center; }
+    .status-chip.in_progress { color: var(--live); border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.08); }
+
+    .more-wrap { position: relative; display: flex; justify-content: flex-end; }
+    .more-menu {
+      position: absolute; right: 0; top: 30px; width: 170px; background: var(--surface-2);
+      border: 1px solid var(--border-strong); border-radius: 8px; padding: 4px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45); z-index: 65; display: none;
+    }
+    .more-menu.open { display: block; }
+    .more-item {
+      width: 100%; justify-content: flex-start; border: none; background: transparent;
+      padding: 6px 8px; font-size: 0.76rem; border-radius: 5px; color: var(--text); text-decoration: none;
+    }
+    .more-item:hover { background: var(--surface-hover); }
+
+    /* Right-side Detail Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; z-index: 75;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 440px; max-width: 100vw;
+      background: var(--bg-sidebar); border-left: 1px solid var(--border-strong);
+      z-index: 80; transform: translateX(100%); transition: transform 0.18s ease-out;
+      display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      position: sticky; top: 0; background: var(--bg-sidebar); z-index: 2;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      border-bottom: 1px solid var(--border); padding: 16px 20px 12px;
+    }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+    .drawer-footer {
+      position: sticky; bottom: 0; background: var(--bg-sidebar); z-index: 2;
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .tag-pill.clickable { cursor: pointer; }
+    .tag-pill.clickable:hover { border-color: var(--accent); color: var(--text); }
+    .drawer-sec-title { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 6px; }
+    .score-bar-row { display: grid; grid-template-columns: 115px 1fr 48px; align-items: center; gap: 8px; font-size: 0.74rem; margin-bottom: 5px; }
+    .sb-track { height: 5px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+    .sb-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+    .pq-why { font-size: 0.8rem; color: var(--text); margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+    .pq-notes { width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; font-size: 0.8rem; min-height: 70px; resize: vertical; font-family: inherit; }
+
+    /* Activity Feed & Topic Coverage */
+    .activity-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-top: 14px; }
+    .activity-item { display: flex; justify-content: space-between; gap: 10px; font-size: 0.76rem; padding: 4px 0; border-bottom: 1px solid var(--border); }
+    .activity-item:last-child { border-bottom: none; }
+    .waitlist-link {
+      color: #818cf8; cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+      background: none; border: none; padding: 0; font-size: inherit;
+    }
+    .pq-cards { display: flex; flex-direction: column; gap: 6px; }
+    .pq-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+      padding: 9px 12px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .pq-card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+    .pq-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .pq-row { grid-template-columns: 30px 1fr 70px 46px 32px; }
+      .pq-row-contest, .pq-row-tags, .status-chip { display: none; }
+    }
+
     @media (max-width: 900px) {
       .sidebar { display: none; }
       .cal-grid { grid-template-columns: 1fr; }
@@ -289,6 +414,8 @@
         <div>
           <nav class="nav-list">
             <button class="nav-item active" data-view="contests" onclick="switchView('contests')">▤ Contests</button>
+            <button class="nav-item" data-view="practice" onclick="switchView('practice')">🎯 Practice Queue</button>
+            <button class="nav-item" data-view="history" onclick="switchView('history')">✅ Solved History</button>
             <button class="nav-item" data-view="calendar" onclick="switchView('calendar')">📅 Calendar</button>
             <button class="nav-item" data-view="analytics" onclick="switchView('analytics')">📊 Analytics</button>
             <button class="nav-item" data-view="settings" onclick="switchView('settings')">⚙ Settings</button>
@@ -370,9 +497,76 @@
         <!-- Analytics View -->
         <div id="view-analytics" style="display:none;">
           <div class="content-header">
-            <div class="content-title"><h2>Analytics</h2><span class="content-sub">Upcoming contest breakdown</span></div>
+            <div class="content-title"><h2>Analytics</h2><span class="content-sub">Contests & Practice Queue Topic Coverage</span></div>
           </div>
           <div class="analytics-grid" id="analyticsGrid"></div>
+          <div class="stat-card" style="margin-top:16px;">
+            <div class="drawer-sec-title">Practice Queue — Topic Coverage (Active 20)</div>
+            <div id="topicCoverageChart"></div>
+          </div>
+        </div>
+
+        <!-- Smart Practice Queue View -->
+        <div id="view-practice" style="display:none;">
+          <div class="content-header" style="margin-bottom:10px;">
+            <div class="content-title">
+              <h2>Smart Practice Queue</h2>
+              <span class="content-sub" id="pqMeta">0/20 active · Loading...</span>
+            </div>
+            <button id="pqRefreshBtn" onclick="refreshPractice()">↻ Refresh</button>
+          </div>
+
+          <div class="pq-strips" id="pqStats"></div>
+          <div id="pqResumeBanner"></div>
+
+          <div class="filter-bar" style="margin-bottom:10px;">
+            <div class="dropdowns" style="flex-wrap:wrap;">
+              <select id="pqPlatFilter" onchange="renderPractice()">
+                <option value="all">Platform: All</option>
+                <option value="Codeforces">Codeforces</option>
+                <option value="LeetCode">LeetCode</option>
+                <option value="CodeChef">CodeChef</option>
+                <option value="AtCoder">AtCoder</option>
+              </select>
+              <select id="pqDiffFilter" onchange="renderPractice()">
+                <option value="all">Difficulty: All</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+              <select id="pqTopicFilter" onchange="renderPractice()">
+                <option value="all">Topic: All</option>
+              </select>
+              <select id="pqStatusFilter" onchange="renderPractice()">
+                <option value="all">Status: All</option>
+                <option value="not_started">Not Started</option>
+                <option value="in_progress">In Progress</option>
+              </select>
+              <select id="pqSort" onchange="renderPractice()">
+                <option value="score">Sort: Priority Score</option>
+                <option value="date">Sort: Contest Date</option>
+              </select>
+            </div>
+            <div id="pqSourceBadges" class="content-sub"></div>
+          </div>
+
+          <div id="pqSections"></div>
+          <div class="activity-box" id="pqActivity"></div>
+        </div>
+
+        <!-- Solved & Skipped History View -->
+        <div id="view-history" style="display:none;">
+          <div class="content-header">
+            <div class="content-title">
+              <h2>Practice History</h2>
+              <span class="content-sub" id="histMeta">0 solved</span>
+            </div>
+            <div class="seg-toggle">
+              <button class="seg-btn active" id="histTabSolved" onclick="setHistoryTab('solved')">✅ Solved</button>
+              <button class="seg-btn" id="histTabSkipped" onclick="setHistoryTab('skipped')">⏭ Skipped</button>
+            </div>
+          </div>
+          <div id="historyList" class="pq-cards"></div>
         </div>
 
         <!-- Settings / Admin View -->
@@ -418,6 +612,21 @@
     <div class="sc-row"><kbd>C</kbd> <span>Go to Calendar</span></div>
     <div class="sc-row"><kbd>T</kbd> <span>Toggle Theme</span></div>
     <div class="sc-row"><kbd>?</kbd> <span>Show Shortcuts</span></div>
+  </div>
+
+  <!-- Right-Side Problem Detail Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="pqDrawer"></aside>
+
+  <!-- Waitlist Inspector Modal -->
+  <div class="modal-backdrop" id="waitlistModal">
+    <div class="modal" style="max-width:640px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">Candidate Waitlist</h3>
+        <button onclick="closeModal('waitlistModal')">✕</button>
+      </div>
+      <div id="waitlistBody" class="pq-cards" style="max-height:65vh;overflow-y:auto;"></div>
+    </div>
   </div>
 
   <!-- Admin Modal -->
@@ -590,11 +799,14 @@
       document.getElementById("view-contests").style.display = (v === "contests" || v === "calendar") ? "block" : "none";
       document.getElementById("tableContainer").style.display = v === "contests" ? "block" : "none";
       document.getElementById("calendarContainer").style.display = v === "calendar" ? "block" : "none";
+      document.getElementById("view-practice").style.display = v === "practice" ? "block" : "none";
+      document.getElementById("view-history").style.display = v === "history" ? "block" : "none";
       document.getElementById("view-analytics").style.display = v === "analytics" ? "block" : "none";
       document.getElementById("view-settings").style.display = v === "settings" ? "block" : "none";
       document.getElementById("segTable").classList.toggle("active", v === "contests");
       document.getElementById("segCal").classList.toggle("active", v === "calendar");
-      renderActiveView();
+      if (v === "practice" || v === "history") loadPractice();
+      else renderActiveView();
     }
 
     function setTimeTab(tab, el) {
@@ -775,6 +987,32 @@
           <div class="content-sub">${formatDuration(info.sec)} total contest time</div>
         </div>
       `).join("");
+      renderTopicCoverage();
+    }
+
+    async function renderTopicCoverage() {
+      const box = document.getElementById("topicCoverageChart");
+      if (!box) return;
+      if (!pqData) {
+        try {
+          const res = await fetch("/api/practice");
+          pqData = await res.json();
+        } catch { box.innerHTML = `<span class="content-sub">Unavailable</span>`; return; }
+      }
+      const topicCounts = {};
+      for (const p of pqData.active || []) {
+        for (const t of p.topics || []) topicCounts[t] = (topicCounts[t] || 0) + 1;
+      }
+      const entries = Object.entries(topicCounts).sort((a, b) => b[1] - a[1]);
+      if (!entries.length) { box.innerHTML = `<span class="content-sub">No verified topic tags in active queue.</span>`; return; }
+      const maxVal = Math.max(...entries.map(e => e[1]), 1);
+      box.innerHTML = entries.map(([topic, cnt]) => `
+        <div class="score-bar-row" style="grid-template-columns: 190px 1fr 34px;">
+          <span>${escapeHtml(topic)}</span>
+          <div class="sb-track"><div class="sb-fill" style="width:${((cnt / maxVal) * 100).toFixed(0)}%"></div></div>
+          <span class="mono" style="text-align:right;">${cnt}</span>
+        </div>
+      `).join("");
     }
 
     function tick() {
@@ -878,8 +1116,34 @@
     }
 
     document.addEventListener("keydown", e => {
-      const tag = document.activeElement?.tagName;
-      if (tag === "INPUT" || tag === "SELECT") { if (e.key === "Escape") document.activeElement.blur(); return; }
+      const el = document.activeElement;
+      const tag = el?.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || el?.isContentEditable) {
+        if (e.key === "Escape") el.blur();
+        return;
+      }
+      if (e.key === "Escape") {
+        closeDrawer();
+        closeAllMenus();
+        document.getElementById("shortcutsPop").classList.remove("open");
+        return;
+      }
+      if (state.view === "practice") {
+        if (e.key === "ArrowDown" || e.key.toLowerCase() === "j") { e.preventDefault(); movePqSelection(1); return; }
+        if (e.key === "ArrowUp" || e.key.toLowerCase() === "k") { e.preventDefault(); movePqSelection(-1); return; }
+        if (e.key === "Enter" && selectedPqId) { e.preventDefault(); openDrawer(selectedPqId); return; }
+        if (e.key.toLowerCase() === "s" && selectedPqId) {
+          e.preventDefault();
+          const item = findPqItem(selectedPqId);
+          if (item && confirm(`Mark "${item.title}" as Solved?`)) setPracticeStatus(selectedPqId, "solved");
+          return;
+        }
+        if (e.key.toLowerCase() === "i" && selectedPqId) {
+          e.preventDefault();
+          setPracticeStatus(selectedPqId, "in_progress");
+          return;
+        }
+      }
       if (e.key === "/") { e.preventDefault(); document.getElementById("searchInput").focus(); }
       else if (e.key.toLowerCase() === "r") syncNow();
       else if (e.key.toLowerCase() === "c") switchView("calendar");
@@ -890,6 +1154,458 @@
     checkSavedAdmin();
     loadAll();
     setInterval(tick, 1000);
+
+    // ---- Smart Practice Queue Logic ----
+    let pqData = null;
+    let histTab = "solved";
+    let selectedPqId = null;
+    let visiblePqIds = [];
+    let pqActivityLog = [];
+    const pqCollapsed = new Set();
+    const PQ_TIER_KEY = "contest_tracker_pq_tier_overrides";
+    let tierOverrides = JSON.parse(localStorage.getItem(PQ_TIER_KEY) || "{}");
+
+    const PLAT_COLORS = { Codeforces: "#3b82f6", LeetCode: "#f59e0b", CodeChef: "#a855f7", AtCoder: "#10b981" };
+
+    function effectiveTier(p) { return tierOverrides[p.id] || p.tier; }
+
+    function cyclePriority(pid) {
+      const order = ["must_do", "recommended", "stretch", null];
+      const cur = tierOverrides[pid] || null;
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      if (next) tierOverrides[pid] = next; else delete tierOverrides[pid];
+      localStorage.setItem(PQ_TIER_KEY, JSON.stringify(tierOverrides));
+      renderPractice();
+    }
+
+    function originalContestUrl(p) {
+      const cid = p.contest_id || "";
+      if (p.platform === "Codeforces" && cid.startsWith("cf:")) return `https://codeforces.com/contest/${cid.slice(3)}`;
+      if (p.platform === "LeetCode" && cid.startsWith("lc:")) return `https://leetcode.com/contest/${cid.slice(3)}`;
+      if (p.platform === "AtCoder" && cid.startsWith("ac:")) return `https://atcoder.jp/contests/${cid.slice(3)}`;
+      if (p.platform === "CodeChef" && cid.startsWith("cc:")) return `https://www.codechef.com/${cid.slice(3)}`;
+      return p.url;
+    }
+
+    function jumpToPqRow(pid) {
+      selectedPqId = pid;
+      const row = document.querySelector(`.pq-row[data-pid="${CSS.escape(pid)}"]`);
+      if (row) {
+        document.querySelectorAll(".pq-row").forEach(r => r.classList.toggle("selected", r.dataset.pid === pid));
+        row.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      openDrawer(pid);
+    }
+
+    function editNotesFromMenu(pid) {
+      openDrawer(pid);
+      setTimeout(() => document.getElementById("drawerNotesInput")?.focus(), 120);
+    }
+
+    async function reportMetadata(pid) {
+      const p = findPqItem(pid);
+      if (!p) return;
+      const report = `Metadata Issue Report:\nID: ${p.id}\nPlatform: ${p.platform}\nTitle: ${p.title}\nContest: ${p.contest_name} (${p.problem_index || "N/A"})\nURL: ${p.url}`;
+      try { await navigator.clipboard.writeText(report); } catch {}
+      pqActivityLog.unshift({ text: `Reported metadata issue for "${p.title}" (copied details)`, time: new Date().toISOString() });
+      renderActivityFeed();
+      alert("Metadata report copied to clipboard. You can also click Refresh to re-verify from source.");
+    }
+
+    function filterByTopic(topic) {
+      const sel = document.getElementById("pqTopicFilter");
+      if ([...sel.options].some(o => o.value === topic)) {
+        sel.value = topic;
+        renderPractice();
+      }
+    }
+
+    async function copyProblemUrl(url, btnEl) {
+      await navigator.clipboard.writeText(url);
+      const prev = btnEl.textContent;
+      btnEl.textContent = "Copied ✓";
+      setTimeout(() => btnEl.textContent = prev, 1400);
+    }
+
+    function findPqItem(pid) {
+      if (!pqData) return null;
+      return (pqData.active || []).find(x => x.id === pid)
+        || (pqData.solved_history || []).find(x => x.id === pid)
+        || (pqData.skipped_history || []).find(x => x.id === pid)
+        || (pqData.waitlist || []).find(x => x.id === pid);
+    }
+
+    function closeAllMenus() {
+      document.querySelectorAll(".more-menu.open").forEach(m => m.classList.remove("open"));
+    }
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".more-wrap")) closeAllMenus();
+    });
+
+    function toggleMoreMenu(ev, menuId) {
+      ev.stopPropagation();
+      const el = document.getElementById(menuId);
+      const wasOpen = el?.classList.contains("open");
+      closeAllMenus();
+      if (!wasOpen) el?.classList.add("open");
+    }
+
+    function movePqSelection(delta) {
+      if (!visiblePqIds.length) return;
+      const idx = visiblePqIds.indexOf(selectedPqId);
+      const next = idx === -1 ? 0 : Math.max(0, Math.min(visiblePqIds.length - 1, idx + delta));
+      selectedPqId = visiblePqIds[next];
+      document.querySelectorAll(".pq-row").forEach(r => r.classList.toggle("selected", r.dataset.pid === selectedPqId));
+      document.querySelector(`.pq-row[data-pid="${CSS.escape(selectedPqId)}"]`)?.scrollIntoView({ block: "nearest" });
+    }
+
+    async function loadPractice() {
+      if (pqData) { renderPractice(); renderHistory(); return; }
+      const res = await fetch("/api/practice");
+      pqData = await res.json();
+      populateTopicFilter();
+      renderPractice();
+      renderHistory();
+    }
+
+    async function refreshPractice() {
+      const btn = document.getElementById("pqRefreshBtn");
+      btn.disabled = true; btn.textContent = "Refreshing...";
+      try {
+        const res = await fetch("/api/practice/refresh", { method: "POST" });
+        pqData = await res.json();
+        if (pqData.new_discovered) pqActivityLog.unshift({ text: `Discovered ${pqData.new_discovered} new problems`, time: new Date().toISOString() });
+        if (pqData.records_corrected) pqActivityLog.unshift({ text: `Audited & updated ${pqData.records_corrected} records`, time: new Date().toISOString() });
+        populateTopicFilter();
+        renderPractice();
+        renderHistory();
+      } finally {
+        btn.disabled = false; btn.textContent = "↻ Refresh";
+      }
+    }
+
+    async function setPracticeStatus(pid, status) {
+      const item = findPqItem(pid);
+      const res = await fetch("/api/practice/status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ problem_id: pid, status })
+      });
+      pqData = await res.json();
+      if (item && (status === "solved" || status === "skipped")) {
+        pqActivityLog.unshift({
+          text: `${status === "solved" ? "Solved" : "Skipped"} "${item.title}" · Queue replenished (${pqData.active_count}/${pqData.max_active})`,
+          time: new Date().toISOString(),
+        });
+        if (document.getElementById("pqDrawer").classList.contains("open") && selectedPqId === pid) closeDrawer();
+      } else if (document.getElementById("pqDrawer").classList.contains("open") && selectedPqId === pid) {
+        openDrawer(pid);
+      }
+      populateTopicFilter();
+      renderPractice();
+      renderHistory();
+    }
+
+    async function savePracticeNotes(pid, notes) {
+      const res = await fetch("/api/practice/status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ problem_id: pid, notes })
+      });
+      pqData = await res.json();
+    }
+
+    function populateTopicFilter() {
+      if (!pqData) return;
+      const topics = new Set();
+      pqData.active.forEach(p => (p.topics || []).forEach(t => topics.add(t)));
+      const sel = document.getElementById("pqTopicFilter");
+      const cur = sel.value;
+      sel.innerHTML = `<option value="all">Topic: All</option>` +
+        [...topics].sort().map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+      if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+    }
+
+    function togglePqSection(key) {
+      if (pqCollapsed.has(key)) pqCollapsed.delete(key); else pqCollapsed.add(key);
+      renderPractice();
+    }
+
+    function renderPractice() {
+      if (!pqData) return;
+      const upd = pqData.last_updated_utc ? formatDateTime(pqData.last_updated_utc) : "Never";
+      const nxt = pqData.next_refresh_utc ? formatDateTime(pqData.next_refresh_utc) : "—";
+      const newNote = pqData.new_discovered ? ` · +${pqData.new_discovered} new` : "";
+      document.getElementById("pqMeta").innerHTML =
+        `${pqData.active_count}/${pqData.max_active} active${escapeHtml(newNote)} · Updated ${escapeHtml(upd)} · Next ${escapeHtml(nxt)} · <button class="waitlist-link" onclick="openWaitlistModal()">Waitlist: ${pqData.waitlist_count}</button>`;
+
+      const pr = pqData.progress;
+
+      document.getElementById("pqStats").innerHTML = `
+        <div class="pq-strip" style="padding: 8px 14px;">
+          <span class="pq-strip-item" style="font-size:0.85rem;">✅ Solved <strong style="color:var(--live);font-size:1.05rem;">${pr.solved}</strong></span>
+        </div>
+      `;
+
+      const inProgAll = pqData.active.filter(x => x.status === "in_progress");
+      const bannerEl = document.getElementById("pqResumeBanner");
+      if (inProgAll.length) {
+        const primary = inProgAll[0];
+        bannerEl.innerHTML = `<div class="resume-banner">
+          <div class="resume-chips">
+            <strong style="color:var(--live);">▶ Continue:</strong>
+            ${inProgAll.slice(0, 3).map(p => `<button class="resume-chip" onclick="jumpToPqRow('${escapeHtml(p.id)}')">${escapeHtml(monogram(p.platform))} · ${escapeHtml(p.title)}</button>`).join("")}
+          </div>
+          <a class="open-btn" href="${escapeHtml(primary.url)}" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+        </div>`;
+      } else {
+        bannerEl.innerHTML = "";
+      }
+
+      const sEntries = Object.entries(pqData.sync_status || {});
+      const errSources = sEntries.filter(([, s]) => !s.ok).map(([k]) => k);
+      const rejTotal = sEntries.reduce((a, [, s]) => a + (s.rejected_count || 0), 0);
+      document.getElementById("pqSourceBadges").textContent =
+        (errSources.length ? `⚠ Partial failure (${errSources.join(", ")})` : "All 4 sources healthy") +
+        (rejTotal ? ` · ${rejTotal} rejected` : "");
+
+      const fPlat = document.getElementById("pqPlatFilter").value;
+      const fDiff = document.getElementById("pqDiffFilter").value;
+      const fTopic = document.getElementById("pqTopicFilter").value;
+      const fStatus = document.getElementById("pqStatusFilter").value;
+      const sortBy = document.getElementById("pqSort").value;
+
+      let items = pqData.active.filter(p => {
+        if (fPlat !== "all" && p.platform !== fPlat) return false;
+        if (fDiff !== "all" && p.difficulty !== fDiff) return false;
+        if (fTopic !== "all" && !(p.topics || []).includes(fTopic)) return false;
+        if (fStatus !== "all" && p.status !== fStatus) return false;
+        return true;
+      });
+      if (sortBy === "date") items.sort((a, b) => String(b.contest_date_utc).localeCompare(String(a.contest_date_utc)));
+      else items.sort((a, b) => b.score - a.score);
+
+      const sections = [
+        { key: "must_do", cls: "must-do", title: "Must Do — Highest Priority", list: items.filter(x => effectiveTier(x) === "must_do") },
+        { key: "recommended", cls: "recommended", title: "Recommended — Core OA Practice", list: items.filter(x => effectiveTier(x) === "recommended") },
+        { key: "stretch", cls: "stretch", title: "Stretch — Advanced", list: items.filter(x => effectiveTier(x) === "stretch") },
+      ];
+
+      visiblePqIds = [];
+      document.getElementById("pqSections").innerHTML = sections.map(sec => {
+        const collapsed = pqCollapsed.has(sec.key);
+        if (!collapsed) sec.list.forEach(p => visiblePqIds.push(p.id));
+        return `<div class="pq-section">
+          <div class="pq-sec-head ${sec.cls}" onclick="togglePqSection('${sec.key}')">
+            <span>${sec.title} (${sec.list.length})</span>
+            <span>${collapsed ? "▸" : "▾"}</span>
+          </div>
+          ${collapsed ? "" : `<div class="pq-list">${sec.list.length ? sec.list.map(p => renderPqRow(p)).join("") : `<div class="content-sub" style="padding:10px 12px;">No questions match filters.</div>`}</div>`}
+        </div>`;
+      }).join("");
+
+      renderActivityFeed();
+    }
+
+    function renderPqRow(p) {
+      const col = PLAT_COLORS[p.platform] || "#6366f1";
+      const tags = (p.tags || []).slice(0, 3).map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join("");
+      const cDate = p.contest_date_utc ? ` · ${new Date(p.contest_date_utc).toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : "";
+      const idxTxt = p.problem_index ? ` · ${p.problem_index}` : "";
+      const menuId = `menu-${p.id.replace(/[^a-zA-Z0-9]/g, "_")}`;
+      const isSel = selectedPqId === p.id;
+      const isFav = state.stars.has(p.id);
+      const statusLabel = p.status === "in_progress" ? "In Progress" : "Not Started";
+
+      return `<div class="pq-row ${isSel ? "selected" : ""}" data-pid="${escapeHtml(p.id)}" onclick="openDrawer('${escapeHtml(p.id)}')">
+        <span class="mono-badge" style="background:${col}">${escapeHtml(monogram(p.platform))}</span>
+        <span class="pq-row-title" title="${escapeHtml(p.title)}">${isFav ? "★ " : ""}${escapeHtml(p.title)}</span>
+        <span class="pq-row-contest">${escapeHtml(p.contest_name)}${escapeHtml(idxTxt)}${escapeHtml(cDate)}</span>
+        <span class="diff-badge diff-${p.difficulty}">${escapeHtml(p.difficulty)}</span>
+        <div class="pq-row-tags">${tags || `<span class="content-sub">—</span>`}</div>
+        <span class="pq-score-num">${p.score}</span>
+        <span class="status-chip ${p.status}">${statusLabel}</span>
+        <div class="more-wrap">
+          <button class="icon-btn" onclick="toggleMoreMenu(event, '${menuId}')" title="More actions">⋯</button>
+          <div class="more-menu" id="${menuId}" onclick="event.stopPropagation()">
+            <a class="more-item" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">Open Problem ↗</a>
+            ${p.status !== "in_progress" ? `<button class="more-item" onclick="closeAllMenus(); setPracticeStatus('${escapeHtml(p.id)}', 'in_progress')">▶ Mark In Progress</button>` : ""}
+            <button class="more-item" style="color:var(--live)" onclick="closeAllMenus(); setPracticeStatus('${escapeHtml(p.id)}', 'solved')">✅ Mark Solved</button>
+            <button class="more-item" onclick="closeAllMenus(); setPracticeStatus('${escapeHtml(p.id)}', 'skipped')">⏭ Skip</button>
+            <hr style="border:none;border-top:1px solid var(--border);margin:3px 0;">
+            <button class="more-item" onclick="closeAllMenus(); toggleStar('${escapeHtml(p.id)}')">${isFav ? "☆ Remove Favourite" : "★ Favourite"}</button>
+            <button class="more-item" onclick="closeAllMenus(); cyclePriority('${escapeHtml(p.id)}')">⇅ Change Priority</button>
+            <button class="more-item" onclick="closeAllMenus(); editNotesFromMenu('${escapeHtml(p.id)}')">✎ Edit Notes</button>
+            <a class="more-item" href="${escapeHtml(originalContestUrl(p))}" target="_blank" rel="noopener noreferrer">🏁 View Contest ↗</a>
+            <button class="more-item" style="color:var(--soon)" onclick="closeAllMenus(); reportMetadata('${escapeHtml(p.id)}')">⚑ Report Metadata</button>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function openDrawer(pid) {
+      const p = findPqItem(pid);
+      if (!p) return;
+      selectedPqId = pid;
+      document.querySelectorAll(".pq-row").forEach(r => r.classList.toggle("selected", r.dataset.pid === pid));
+
+      const col = PLAT_COLORS[p.platform] || "#6366f1";
+      const bd = p.score_breakdown || {};
+      const matchedTopics = p.topics || [];
+      const tags = (p.tags || []).map(t => `<span class="tag-pill clickable" onclick="filterByTopic('${escapeHtml(matchedTopics[0] || t)}')" title="Filter by topic">${escapeHtml(t)}</span>`).join("");
+      const descBullet = (p.explanation || []).find(x => x.startsWith("Problem focus:"));
+      const whyBullets = (p.explanation || []).filter(x => !x.startsWith("Problem focus:"));
+      const idxTxt = p.problem_index ? ` · ${p.problem_index}` : "";
+      const cDate = p.contest_date_utc ? ` · ${formatDateTime(p.contest_date_utc)}` : "";
+      const ratingTxt = p.raw_rating ? ` (${p.raw_rating})` : "";
+
+      const bars = [
+        ["OA Relevance", bd.oa_relevance || 0, 35],
+        ["DSA Value", bd.dsa_value || 0, 25],
+        ["Difficulty", bd.difficulty_score || 0, 20],
+        ["Topic Coverage", bd.topic_coverage || 0, 10],
+        ["Recency", bd.recency_score || 0, 10],
+      ];
+
+      document.getElementById("pqDrawer").innerHTML = `
+        <div class="drawer-head">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="mono-badge" style="background:${col}">${escapeHtml(monogram(p.platform))}</span>
+              <span class="diff-badge diff-${p.difficulty}">${escapeHtml(p.difficulty)}${escapeHtml(ratingTxt)}</span>
+              <span class="status-chip ${p.status}">${p.status === "in_progress" ? "In Progress" : p.status === "solved" ? "Solved" : p.status === "skipped" ? "Skipped" : "Not Started"}</span>
+            </div>
+            <h3 style="margin:0;font-size:1.05rem;">${escapeHtml(p.title)}</h3>
+            <div class="content-sub" style="margin-top:4px;">${escapeHtml(p.contest_name)}${escapeHtml(idxTxt)}${escapeHtml(cDate)}</div>
+          </div>
+          <button class="icon-btn" onclick="closeDrawer()">✕</button>
+        </div>
+
+        <div class="drawer-body">
+          ${tags ? `<div><div class="drawer-sec-title">Topic Tags (click to filter)</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${tags}</div></div>` : ""}
+
+          ${descBullet ? `<div><div class="drawer-sec-title">Verified Problem Preview</div><div style="font-size:0.8rem;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:9px 11px;">${escapeHtml(descBullet.replace(/^Problem focus:\s*/, ""))}</div></div>` : ""}
+
+          <div>
+            <div class="drawer-sec-title">Why Selected</div>
+            <ul class="pq-why">${whyBullets.map(w => `<li>${escapeHtml(w)}</li>`).join("")}</ul>
+          </div>
+
+          <div>
+            <div class="drawer-sec-title">Score Breakdown — Total ${p.score}/100 (${bd.algo_version || "v1.0"})</div>
+            ${bars.map(([lbl, val, mx]) => `
+              <div class="score-bar-row">
+                <span class="muted">${lbl}</span>
+                <div class="sb-track"><div class="sb-fill" style="width:${Math.min(100, (val / mx) * 100).toFixed(0)}%"></div></div>
+                <span class="mono" style="text-align:right;">${val}/${mx}</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <div>
+            <div class="drawer-sec-title">Personal Notes</div>
+            <textarea id="drawerNotesInput" class="pq-notes" placeholder="Write approach, edge cases, or complexity notes..." onblur="savePracticeNotes('${escapeHtml(p.id)}', this.value)">${escapeHtml(p.notes || "")}</textarea>
+            <div class="content-sub" style="margin-top:4px;">Attempts: ${p.attempt_count || 0} · Added: ${p.date_added_utc ? formatDateTime(p.date_added_utc) : "—"}</div>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <a class="open-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">Open Problem ↗</a>
+          <button onclick="copyProblemUrl('${escapeHtml(p.url)}', this)">Copy URL</button>
+          ${p.status !== "in_progress" && p.status !== "solved" ? `<button onclick="setPracticeStatus('${escapeHtml(p.id)}', 'in_progress')">▶ In Progress</button>` : ""}
+          ${p.status !== "solved" ? `<button onclick="setPracticeStatus('${escapeHtml(p.id)}', 'solved')" style="border-color:var(--live);color:var(--live);">✅ Solved</button>` : ""}
+          ${p.status !== "skipped" && p.status !== "solved" ? `<button onclick="setPracticeStatus('${escapeHtml(p.id)}', 'skipped')">⏭ Skip</button>` : ""}
+        </div>
+      `;
+      document.getElementById("drawerBackdrop").classList.add("open");
+      document.getElementById("pqDrawer").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("pqDrawer").classList.remove("open");
+    }
+
+    function renderActivityFeed() {
+      const box = document.getElementById("pqActivity");
+      if (!pqData || !box) return;
+      const items = [...pqActivityLog];
+      for (const s of (pqData.solved_history || []).slice(0, 3)) {
+        items.push({ text: `Solved ${s.title} (${s.platform})`, time: s.date_solved_utc });
+      }
+      if (pqData.last_updated_utc) {
+        const total = Object.values(pqData.sync_status || {}).reduce((a, x) => a + (x.problems_discovered || 0), 0);
+        items.push({ text: `Synced ${total} problems across 4 platforms`, time: pqData.last_updated_utc });
+      }
+      box.innerHTML = `<div class="drawer-sec-title" style="margin-bottom:4px;">Recent Activity</div>` +
+        (items.slice(0, 5).map(it => `<div class="activity-item"><span>${escapeHtml(it.text)}</span><span class="content-sub">${it.time ? formatDateTime(it.time) : ""}</span></div>`).join("") || `<div class="content-sub">No recent activity.</div>`);
+    }
+
+    function openWaitlistModal() {
+      const list = pqData?.waitlist || [];
+      const body = document.getElementById("waitlistBody");
+      if (!list.length) {
+        body.innerHTML = `<div class="content-sub">Waitlist is currently empty.</div>`;
+      } else {
+        body.innerHTML = list.map(p => {
+          const col = PLAT_COLORS[p.platform] || "#6366f1";
+          const idxTxt = p.problem_index ? ` · ${p.problem_index}` : "";
+          return `<div class="pq-card">
+            <div class="pq-card-top">
+              <div class="pq-title-row">
+                <span class="mono-badge" style="background:${col}">${escapeHtml(monogram(p.platform))}</span>
+                <strong>${escapeHtml(p.title)}</strong>
+                <span class="diff-badge diff-${p.difficulty}">${escapeHtml(p.difficulty)}</span>
+              </div>
+              <span class="pq-score-num">Score ${p.score}</span>
+            </div>
+            <div class="content-sub">${escapeHtml(p.contest_name)}${escapeHtml(idxTxt)}</div>
+            <div style="display:flex;gap:6px;">
+              <a class="open-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">Open Problem ↗</a>
+            </div>
+          </div>`;
+        }).join("");
+      }
+      openModal("waitlistModal");
+    }
+
+    function setHistoryTab(tab) {
+      histTab = tab;
+      document.getElementById("histTabSolved").classList.toggle("active", tab === "solved");
+      document.getElementById("histTabSkipped").classList.toggle("active", tab === "skipped");
+      renderHistory();
+    }
+
+    function renderHistory() {
+      if (!pqData) return;
+      document.getElementById("histMeta").textContent = `${pqData.solved_history.length} solved · ${pqData.skipped_history.length} skipped`;
+      const list = histTab === "solved" ? pqData.solved_history : pqData.skipped_history;
+      const el = document.getElementById("historyList");
+      if (!list.length) {
+        el.innerHTML = `<div class="content-sub" style="padding:20px;">No ${histTab} problems yet.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(p => {
+        const col = PLAT_COLORS[p.platform] || "#6366f1";
+        const dt = histTab === "solved" ? p.date_solved_utc : p.date_added_utc;
+        return `<div class="pq-card">
+          <div class="pq-card-top">
+            <div class="pq-title-row">
+              <span class="mono-badge" style="background:${col}">${escapeHtml(monogram(p.platform))}</span>
+              <strong>${escapeHtml(p.title)}</strong>
+              <span class="diff-badge diff-${p.difficulty}">${escapeHtml(p.difficulty)}</span>
+            </div>
+            <span class="pq-score-num">Score ${p.score}</span>
+          </div>
+          <div class="content-sub">${escapeHtml(p.contest_name)} · Attempts: ${p.attempt_count} · ${dt ? formatDateTime(dt) : ""}</div>
+          ${p.notes ? `<div class="content-sub">Notes: ${escapeHtml(p.notes)}</div>` : ""}
+          <div style="display:flex;gap:6px;">
+            <a class="open-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">Open Problem ↗</a>
+            ${histTab === "skipped" ? `<button onclick="setPracticeStatus('${escapeHtml(p.id)}', 'not_started')">↩ Restore to Pool</button>` : ""}
+          </div>
+        </div>`;
+      }).join("");
+    }
   </script>
 </body>
 </html>

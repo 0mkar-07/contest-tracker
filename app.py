@@ -22,6 +22,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from fetchers import DEFAULT_HEADERS, fetch_custom_platform
+from practice_db import init_db
+from practice_service import (
+    get_practice_dashboard,
+    refresh_practice_queue,
+    update_problem_status_tx,
+)
 from sync import CONTESTS_FILE, DATA_DIR, PLATFORMS_FILE, load_platforms, sync_all
 
 ROOT = Path(__file__).resolve().parent
@@ -116,14 +122,53 @@ async def run_fresh_sync(source: str = "cloud") -> dict[str, Any]:
     return await sync_all(source=source)
 
 
+def _seconds_until_next_practice_check() -> float:
+    """Schedule around known contest end times (+15m grace) with a 6-hour fallback."""
+    fallback = 6 * 3600.0
+    cached = read_cached_contests()
+    if not cached:
+        return fallback
+    now = datetime.now(timezone.utc)
+    soonest = fallback
+    for c in cached.get("contests", []):
+        try:
+            end_dt = datetime.fromisoformat(c["end_utc"].replace("Z", "+00:00"))
+            trigger_dt = end_dt + timedelta(minutes=15)
+            delta = (trigger_dt - now).total_seconds()
+            if 30.0 < delta < soonest:
+                soonest = delta
+        except Exception:
+            continue
+    return soonest
+
+
 async def background_refresher() -> None:
-    """Refresh every 6 hours when running as a persistent local/container server."""
+    """Recover missed sync on startup, then refresh on contest-end (+15m) or 6h fallback."""
     if IS_VERCEL:
         return
+    init_db()
+    # Startup recovery: if practice queue has never synced or is >6h stale, sync once
+    try:
+        dash = get_practice_dashboard()
+        last = dash.get("last_updated_utc")
+        stale = True
+        if last:
+            dt = datetime.fromisoformat(last.replace("Z", "+00:00"))
+            stale = (datetime.now(timezone.utc) - dt) >= timedelta(hours=6)
+        if stale:
+            await refresh_practice_queue()
+    except Exception:
+        pass
+
     while True:
-        await asyncio.sleep(6 * 3600)
+        wait_sec = _seconds_until_next_practice_check()
+        await asyncio.sleep(wait_sec)
         try:
             await run_fresh_sync(source="local")
+        except Exception:
+            pass
+        try:
+            await refresh_practice_queue()
         except Exception:
             pass
 
@@ -166,6 +211,12 @@ class CustomPlatformRequest(BaseModel):
     title_selector: str = "a"
     time_selector: str = "time"
     link_selector: str = ""
+
+
+class PracticeStatusRequest(BaseModel):
+    problem_id: str
+    status: str | None = None
+    notes: str | None = None
 
 
 @app.get("/")
@@ -265,6 +316,37 @@ async def delete_custom_platform(pid: str):
         raise HTTPException(status_code=404, detail="Custom platform not found")
     save_runtime_platforms(platforms)
     return {"ok": True}
+
+
+@app.get("/api/practice")
+async def get_practice():
+    dash = get_practice_dashboard()
+    if dash["active_count"] == 0 and not dash["sync_status"]:
+        return await refresh_practice_queue()
+    return dash
+
+
+@app.post("/api/practice/refresh")
+async def refresh_practice():
+    return await refresh_practice_queue()
+
+
+@app.post("/api/practice/status")
+async def update_practice_status(req: PracticeStatusRequest):
+    if req.status and req.status not in ("not_started", "in_progress", "solved", "skipped"):
+        raise HTTPException(status_code=400, detail="Invalid status value")
+    try:
+        dash = update_problem_status_tx(req.problem_id, status=req.status, notes=req.notes)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    # If candidate pool exhausted after solve/skip, expand into older contests to replenish
+    if req.status in ("solved", "skipped") and dash["active_count"] < dash["max_active"] and dash["waitlist_count"] == 0:
+        try:
+            dash = await refresh_practice_queue(contest_limit=10, contest_offset=10)
+        except Exception:
+            pass
+    return dash
 
 
 if __name__ == "__main__":
