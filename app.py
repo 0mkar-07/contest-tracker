@@ -1,17 +1,22 @@
-"""Lightweight FastAPI backend for the personal Contest Tracker app."""
+"""Lightweight FastAPI backend for Contest Tracker (local + Vercel cloud)."""
 
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import hmac
 import json
+import os
 import re
+import secrets
+import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -22,42 +27,69 @@ from sync import CONTESTS_FILE, DATA_DIR, PLATFORMS_FILE, load_platforms, sync_a
 ROOT = Path(__file__).resolve().parent
 CONFIG_FILE = ROOT / "config.json"
 STATIC_DIR = ROOT / "static"
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+
+# Ephemeral writable paths on Vercel serverless (/tmp), local paths otherwise
+RUNTIME_CONTESTS_FILE = Path("/tmp/contests.json") if IS_VERCEL else CONTESTS_FILE
+RUNTIME_PLATFORMS_FILE = Path("/tmp/platforms.json") if IS_VERCEL else PLATFORMS_FILE
+
+# Secret for HMAC-signing short-lived admin session tokens
+_TOKEN_SECRET = (os.environ.get("ADMIN_TOKEN_SECRET") or os.environ.get("ADMIN_PIN") or secrets.token_hex(32)).encode()
+TOKEN_TTL_SEC = 12 * 3600  # 12 hours
 
 
-def load_config() -> dict[str, Any]:
-    if not CONFIG_FILE.exists():
-        return {"cloud_feed_url": "", "auto_sync_hours": 6}
-    return json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+def get_admin_pin() -> str:
+    return os.environ.get("ADMIN_PIN", "").strip()
 
 
-def save_config(cfg: dict[str, Any]) -> None:
-    CONFIG_FILE.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+def sign_admin_token() -> str:
+    exp = int(time.time()) + TOKEN_TTL_SEC
+    nonce = secrets.token_hex(8)
+    payload = f"{exp}.{nonce}"
+    sig = hmac.new(_TOKEN_SECRET, payload.encode(), hashlib.sha256).hexdigest()
+    return f"{payload}.{sig}"
 
 
-def save_platforms(data: dict[str, Any]) -> None:
-    PLATFORMS_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+def verify_admin_token(token: str) -> bool:
+    try:
+        exp_str, nonce, sig = token.split(".", 2)
+        if int(exp_str) < int(time.time()):
+            return False
+        payload = f"{exp_str}.{nonce}"
+        expected = hmac.new(_TOKEN_SECRET, payload.encode(), hashlib.sha256).hexdigest()
+        return hmac.compare_digest(sig, expected)
+    except Exception:
+        return False
+
+
+def require_admin(authorization: str | None = Header(default=None)) -> None:
+    if not get_admin_pin():
+        raise HTTPException(status_code=503, detail="Admin PIN is not configured on the server.")
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Admin authentication required.")
+    token = authorization.removeprefix("Bearer ").strip()
+    if not verify_admin_token(token):
+        raise HTTPException(status_code=401, detail="Invalid or expired admin session.")
+
+
+def load_runtime_platforms() -> dict[str, Any]:
+    if IS_VERCEL and RUNTIME_PLATFORMS_FILE.exists():
+        return json.loads(RUNTIME_PLATFORMS_FILE.read_text(encoding="utf-8"))
+    return load_platforms()
+
+
+def save_runtime_platforms(data: dict[str, Any]) -> None:
+    RUNTIME_PLATFORMS_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
 def read_cached_contests() -> dict[str, Any] | None:
-    if not CONTESTS_FILE.exists():
-        return None
-    try:
-        return json.loads(CONTESTS_FILE.read_text(encoding="utf-8"))
-    except Exception:
-        return None
-
-
-async def pull_cloud_feed(cloud_url: str) -> dict[str, Any]:
-    async with httpx.AsyncClient(headers=DEFAULT_HEADERS, timeout=15.0, follow_redirects=True) as client:
-        resp = await client.get(cloud_url)
-        resp.raise_for_status()
-        data = resp.json()
-    if "contests" not in data:
-        raise ValueError("Cloud feed JSON missing 'contests' list")
-    data["source"] = "cloud"
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    CONTESTS_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
-    return data
+    for path in (RUNTIME_CONTESTS_FILE, CONTESTS_FILE):
+        if path.exists():
+            try:
+                return json.loads(path.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+    return None
 
 
 def is_stale(data: dict[str, Any] | None, hours: int = 6) -> bool:
@@ -70,24 +102,30 @@ def is_stale(data: dict[str, Any] | None, hours: int = 6) -> bool:
         return True
 
 
+async def run_fresh_sync(source: str = "cloud") -> dict[str, Any]:
+    if IS_VERCEL:
+        # sync_all writes to CONTESTS_FILE; temporarily mirror to /tmp on Vercel
+        from sync import sync_all as _sync_all
+        import sync as _sync_mod
+
+        _sync_mod.CONTESTS_FILE = RUNTIME_CONTESTS_FILE
+        _sync_mod.DATA_DIR = Path("/tmp")
+        if RUNTIME_PLATFORMS_FILE.exists():
+            _sync_mod.PLATFORMS_FILE = RUNTIME_PLATFORMS_FILE
+        return await _sync_all(source=source)
+    return await sync_all(source=source)
+
+
 async def background_refresher() -> None:
-    """Refresh every N hours while the local app is running."""
+    """Refresh every 6 hours when running as a persistent local/container server."""
+    if IS_VERCEL:
+        return
     while True:
-        cfg = load_config()
-        hours = max(int(cfg.get("auto_sync_hours", 6)), 1)
-        await asyncio.sleep(hours * 3600)
+        await asyncio.sleep(6 * 3600)
         try:
-            cloud_url = (cfg.get("cloud_feed_url") or "").strip()
-            if cloud_url:
-                cloud_data = await pull_cloud_feed(cloud_url)
-                if not is_stale(cloud_data, hours):
-                    continue
-            await sync_all(source="local")
+            await run_fresh_sync(source="local")
         except Exception:
-            try:
-                await sync_all(source="local")
-            except Exception:
-                pass
+            pass
 
 
 @asynccontextmanager
@@ -100,7 +138,12 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="Contest Tracker", lifespan=lifespan)
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+if STATIC_DIR.exists():
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+class AdminLoginRequest(BaseModel):
+    pin: str
 
 
 class ToggleRequest(BaseModel):
@@ -110,7 +153,7 @@ class ToggleRequest(BaseModel):
 
 class CustomPlatformRequest(BaseModel):
     name: str
-    type: str = "json"  # json | html | rss | ics
+    type: str = "json"
     url: str
     color: str = "#06b6d4"
     base_url: str = ""
@@ -125,76 +168,64 @@ class CustomPlatformRequest(BaseModel):
     link_selector: str = ""
 
 
-class SyncRequest(BaseModel):
-    mode: str = "auto"  # auto | cloud | local
-
-
-class ConfigRequest(BaseModel):
-    cloud_feed_url: str = ""
-    auto_sync_hours: int = 6
-
-
 @app.get("/")
 async def index():
     return FileResponse(STATIC_DIR / "index.html")
 
 
 @app.get("/api/contests")
-async def get_contests():
-    cfg = load_config()
+async def get_contests(response: Response):
+    # 6-hour CDN edge cache (21600s) + 1h stale-while-revalidate for shared classmate traffic
+    response.headers["Cache-Control"] = "public, s-maxage=21600, stale-while-revalidate=3600"
     cached = read_cached_contests()
-    hours = max(int(cfg.get("auto_sync_hours", 6)), 1)
-    cloud_url = (cfg.get("cloud_feed_url") or "").strip()
-
-    if is_stale(cached, hours):
-        if cloud_url:
-            try:
-                cloud_data = await pull_cloud_feed(cloud_url)
-                if not is_stale(cloud_data, hours):
-                    return cloud_data
-            except Exception:
-                pass
-        return await sync_all(source="local")
+    if is_stale(cached, hours=6):
+        return await run_fresh_sync(source="cloud" if IS_VERCEL else "local")
     return cached
 
 
 @app.post("/api/sync")
-async def trigger_sync(req: SyncRequest):
-    cfg = load_config()
-    cloud_url = (cfg.get("cloud_feed_url") or "").strip()
-
-    if req.mode == "cloud":
-        if not cloud_url:
-            raise HTTPException(status_code=400, detail="Cloud Feed URL is not configured yet.")
-        try:
-            return await pull_cloud_feed(cloud_url)
-        except Exception as exc:
-            raise HTTPException(status_code=502, detail=f"Cloud fetch failed: {exc}") from exc
-
-    return await sync_all(source="local")
+@app.get("/api/cron")
+async def trigger_sync(response: Response):
+    response.headers["Cache-Control"] = "no-store"
+    return await run_fresh_sync(source="cloud" if IS_VERCEL else "local")
 
 
 @app.get("/api/platforms")
 async def get_platforms():
-    return load_platforms()
+    return load_runtime_platforms()
 
 
-@app.post("/api/platforms/toggle")
+@app.post("/api/admin/login")
+async def admin_login(req: AdminLoginRequest):
+    configured_pin = get_admin_pin()
+    if not configured_pin:
+        raise HTTPException(status_code=503, detail="Admin PIN is not configured on this server.")
+    if not hmac.compare_digest(req.pin.strip(), configured_pin):
+        raise HTTPException(status_code=401, detail="Incorrect Admin PIN.")
+    return {"ok": True, "token": sign_admin_token(), "expires_in": TOKEN_TTL_SEC}
+
+
+@app.get("/api/admin/verify", dependencies=[Depends(require_admin)])
+async def admin_verify():
+    return {"ok": True}
+
+
+@app.post("/api/platforms/toggle", dependencies=[Depends(require_admin)])
 async def toggle_platform(req: ToggleRequest):
-    platforms = load_platforms()
+    platforms = load_runtime_platforms()
     if req.platform_id in platforms.get("builtin", {}):
         platforms["builtin"][req.platform_id]["enabled"] = req.enabled
-        save_platforms(platforms)
+        save_runtime_platforms(platforms)
         return {"ok": True}
     for custom in platforms.get("custom", []):
         if custom["id"] == req.platform_id:
             custom["enabled"] = req.enabled
-            save_platforms(platforms)
+            save_runtime_platforms(platforms)
             return {"ok": True}
     raise HTTPException(status_code=404, detail="Platform not found")
 
 
-@app.post("/api/platforms/test")
+@app.post("/api/platforms/test", dependencies=[Depends(require_admin)])
 async def test_custom_platform(req: CustomPlatformRequest):
     cfg = req.model_dump()
     cfg["id"] = "preview"
@@ -206,9 +237,9 @@ async def test_custom_platform(req: CustomPlatformRequest):
         return {"ok": False, "count": 0, "error": str(exc), "sample": []}
 
 
-@app.post("/api/platforms/custom")
+@app.post("/api/platforms/custom", dependencies=[Depends(require_admin)])
 async def add_custom_platform(req: CustomPlatformRequest):
-    platforms = load_platforms()
+    platforms = load_runtime_platforms()
     slug = re.sub(r"[^a-z0-9]+", "-", req.name.lower()).strip("-") or "custom"
     existing_ids = {c["id"] for c in platforms.get("custom", [])} | set(platforms.get("builtin", {}).keys())
     pid = slug
@@ -221,31 +252,19 @@ async def add_custom_platform(req: CustomPlatformRequest):
     entry["id"] = pid
     entry["enabled"] = True
     platforms.setdefault("custom", []).append(entry)
-    save_platforms(platforms)
+    save_runtime_platforms(platforms)
     return {"ok": True, "platform": entry}
 
 
-@app.delete("/api/platforms/custom/{pid}")
+@app.delete("/api/platforms/custom/{pid}", dependencies=[Depends(require_admin)])
 async def delete_custom_platform(pid: str):
-    platforms = load_platforms()
+    platforms = load_runtime_platforms()
     before = len(platforms.get("custom", []))
     platforms["custom"] = [c for c in platforms.get("custom", []) if c["id"] != pid]
     if len(platforms["custom"]) == before:
         raise HTTPException(status_code=404, detail="Custom platform not found")
-    save_platforms(platforms)
+    save_runtime_platforms(platforms)
     return {"ok": True}
-
-
-@app.get("/api/config")
-async def get_config():
-    return load_config()
-
-
-@app.post("/api/config")
-async def update_config(req: ConfigRequest):
-    cfg = {"cloud_feed_url": req.cloud_feed_url.strip(), "auto_sync_hours": max(1, req.auto_sync_hours)}
-    save_config(cfg)
-    return {"ok": True, "config": cfg}
 
 
 if __name__ == "__main__":

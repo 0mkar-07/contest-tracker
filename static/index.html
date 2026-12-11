@@ -44,6 +44,8 @@
     button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     button.primary:hover { background: var(--accent-hover); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .admin-only { display: none; }
+    body.is-admin .admin-only { display: inline-flex; }
 
     .controls {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
@@ -92,7 +94,6 @@
       background: var(--panel); border: 1px dashed var(--border); border-radius: 12px;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.68); display: none;
       align-items: center; justify-content: center; padding: 16px; z-index: 50;
@@ -117,6 +118,7 @@
       padding: 8px 0; border-bottom: 1px solid var(--border);
     }
     .platform-manage-row:last-child { border-bottom: none; }
+    .err-msg { color: var(--red); font-size: 0.82rem; margin-top: 6px; }
     @media (max-width: 640px) {
       .contest-card { grid-template-columns: 1fr; }
       .right-col { justify-content: space-between; }
@@ -133,9 +135,10 @@
       </div>
       <div class="actions">
         <button id="syncBtn" class="primary" onclick="syncNow()">↻ Sync Now</button>
-        <button onclick="openModal('addModal')">+ Add Platform</button>
-        <button onclick="openPlatformsModal()">Platforms</button>
-        <button onclick="openCloudModal()">☁ Cloud Sync</button>
+        <button class="admin-only" onclick="openModal('addModal')">+ Add Platform</button>
+        <button class="admin-only" onclick="openPlatformsModal()">Platforms</button>
+        <button id="adminLoginBtn" onclick="openModal('adminModal')">🔒 Admin</button>
+        <button id="adminLogoutBtn" class="admin-only" onclick="adminLogout()">🔓 Logout</button>
       </div>
     </header>
 
@@ -153,6 +156,25 @@
     </div>
 
     <div class="card-list" id="contestList"></div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal" style="max-width:380px;">
+      <h2>Admin Unlock</h2>
+      <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
+        Enter your Admin PIN to add, enable/disable, or delete contest platforms.
+      </p>
+      <div class="field">
+        <label>Admin PIN</label>
+        <input id="adminPinInput" type="password" placeholder="Enter PIN..." onkeydown="if(event.key==='Enter') adminLogin()" />
+        <div id="adminLoginErr" class="err-msg"></div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="closeModal('adminModal')">Cancel</button>
+        <button class="primary" onclick="adminLogin()">Unlock</button>
+      </div>
+    </div>
   </div>
 
   <!-- Add Custom Platform Modal -->
@@ -256,37 +278,71 @@
     </div>
   </div>
 
-  <!-- Cloud Sync Modal -->
-  <div class="modal-backdrop" id="cloudModal">
-    <div class="modal">
-      <h2>24/7 Cloud Sync (GitHub Actions)</h2>
-      <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
-        Push this folder to GitHub so GitHub Actions updates <code>data/contests.json</code> every 6 hours—even when your laptop is closed. Paste the raw JSON URL below.
-      </p>
-      <div class="field">
-        <label>Cloud Feed Raw URL</label>
-        <input id="cfgCloudUrl" placeholder="https://raw.githubusercontent.com/USER/REPO/main/data/contests.json" />
-      </div>
-      <div class="field">
-        <label>Auto-sync Interval (hours)</label>
-        <input id="cfgHours" type="number" min="1" max="24" value="6" />
-      </div>
-      <div class="modal-footer">
-        <button onclick="closeModal('cloudModal')">Cancel</button>
-        <button class="primary" onclick="saveCloudConfig()">Save</button>
-      </div>
-    </div>
-  </div>
-
   <script>
+    const TOKEN_KEY = "contest_tracker_admin_token";
     let state = {
       contests: [],
       statuses: {},
       synced_at_utc: null,
-      source: "local",
+      source: "cloud",
       platforms: { builtin: {}, custom: [] },
       activePlatform: "all",
     };
+
+    function getAdminToken() { return sessionStorage.getItem(TOKEN_KEY) || ""; }
+
+    function setAdminMode(enabled) {
+      document.body.classList.toggle("is-admin", enabled);
+      document.getElementById("adminLoginBtn").style.display = enabled ? "none" : "inline-flex";
+    }
+
+    async function checkSavedAdmin() {
+      const tok = getAdminToken();
+      if (!tok) return setAdminMode(false);
+      const res = await fetch("/api/admin/verify", { headers: { Authorization: `Bearer ${tok}` } });
+      if (res.ok) setAdminMode(true);
+      else {
+        sessionStorage.removeItem(TOKEN_KEY);
+        setAdminMode(false);
+      }
+    }
+
+    async function adminFetch(url, opts = {}) {
+      const tok = getAdminToken();
+      const headers = { ...(opts.headers || {}), Authorization: `Bearer ${tok}` };
+      const res = await fetch(url, { ...opts, headers });
+      if (res.status === 401) {
+        adminLogout();
+        openModal("adminModal");
+        throw new Error("Admin session expired");
+      }
+      return res;
+    }
+
+    async function adminLogin() {
+      const pin = document.getElementById("adminPinInput").value;
+      const errEl = document.getElementById("adminLoginErr");
+      errEl.textContent = "";
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        errEl.textContent = data.detail || "Invalid PIN";
+        return;
+      }
+      sessionStorage.setItem(TOKEN_KEY, data.token);
+      document.getElementById("adminPinInput").value = "";
+      setAdminMode(true);
+      closeModal("adminModal");
+    }
+
+    function adminLogout() {
+      sessionStorage.removeItem(TOKEN_KEY);
+      setAdminMode(false);
+    }
 
     function escapeHtml(str) {
       return String(str ?? "").replace(/[&<>"']/g, s => ({
@@ -309,9 +365,7 @@
         const rem = Math.max(0, Math.floor((end - now) / 1000));
         return { text: "LIVE NOW", sub: `Ends in ${formatTimeParts(rem)}`, cls: "live-txt", isLive: true };
       }
-      if (now > end) {
-        return { text: "Ended", sub: "", cls: "", isLive: false, ended: true };
-      }
+      if (now > end) return { text: "Ended", sub: "", cls: "", isLive: false, ended: true };
       const diff = Math.floor((start - now) / 1000);
       const cls = diff < 86400 ? "soon" : "";
       return { text: formatTimeParts(diff), sub: "Time left", cls, isLive: false };
@@ -327,8 +381,7 @@
     }
 
     function formatLocalDateTime(iso) {
-      const d = new Date(iso);
-      return d.toLocaleString(undefined, {
+      return new Date(iso).toLocaleString(undefined, {
         weekday: "short", month: "short", day: "numeric",
         hour: "2-digit", minute: "2-digit"
       });
@@ -336,13 +389,10 @@
 
     function renderSyncMeta() {
       const el = document.getElementById("syncMeta");
-      if (!state.synced_at_utc) {
-        el.textContent = "Not synced yet";
-        return;
-      }
+      if (!state.synced_at_utc) { el.textContent = "Not synced yet"; return; }
       const mins = Math.max(0, Math.floor((Date.now() - new Date(state.synced_at_utc).getTime()) / 60000));
       const ago = mins < 1 ? "just now" : mins < 60 ? `${mins}m ago` : `${Math.floor(mins / 60)}h ${mins % 60}m ago`;
-      el.textContent = `Last synced ${ago} · Source: ${state.source || "local"} · ${state.contests.length} contests`;
+      el.textContent = `Last synced ${ago} · Auto-updates every 6h · ${state.contests.length} contests`;
     }
 
     function renderPills() {
@@ -448,11 +498,7 @@
       btn.disabled = true;
       btn.textContent = "Syncing...";
       try {
-        const res = await fetch("/api/sync", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode: "auto" })
-        });
+        const res = await fetch("/api/sync", { method: "POST" });
         const data = await res.json();
         state.contests = data.contests || [];
         state.statuses = data.statuses || {};
@@ -498,7 +544,7 @@
       const box = document.getElementById("testPreview");
       box.style.display = "block";
       box.textContent = "Testing...";
-      const res = await fetch("/api/platforms/test", {
+      const res = await adminFetch("/api/platforms/test", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(readCustomForm())
@@ -515,13 +561,13 @@
     async function saveCustomPlatform() {
       const payload = readCustomForm();
       if (!payload.name || !payload.url) return alert("Name and URL are required.");
-      await fetch("/api/platforms/custom", {
+      await adminFetch("/api/platforms/custom", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
       closeModal("addModal");
-      await fetch("/api/sync", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({mode:"local"}) });
+      await syncNow();
       await loadAll();
     }
 
@@ -548,7 +594,7 @@
     }
 
     async function togglePlatform(pid, enabled) {
-      await fetch("/api/platforms/toggle", {
+      await adminFetch("/api/platforms/toggle", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ platform_id: pid, enabled })
@@ -557,32 +603,12 @@
     }
 
     async function deleteCustom(pid) {
-      await fetch(`/api/platforms/custom/${pid}`, { method: "DELETE" });
+      await adminFetch(`/api/platforms/custom/${pid}`, { method: "DELETE" });
       await loadAll();
       openPlatformsModal();
     }
 
-    async function openCloudModal() {
-      const res = await fetch("/api/config");
-      const cfg = await res.json();
-      document.getElementById("cfgCloudUrl").value = cfg.cloud_feed_url || "";
-      document.getElementById("cfgHours").value = cfg.auto_sync_hours || 6;
-      openModal("cloudModal");
-    }
-
-    async function saveCloudConfig() {
-      await fetch("/api/config", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          cloud_feed_url: document.getElementById("cfgCloudUrl").value.trim(),
-          auto_sync_hours: parseInt(document.getElementById("cfgHours").value, 10) || 6
-        })
-      });
-      closeModal("cloudModal");
-      await syncNow();
-    }
-
+    checkSavedAdmin();
     loadAll();
     setInterval(tickCountdowns, 1000);
     setInterval(renderSyncMeta, 60000);

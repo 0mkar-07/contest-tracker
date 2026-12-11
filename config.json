@@ -1,4 +1,4 @@
 {
-  "cloud_feed_url": "",
+  "cloud_feed_url": "https://raw.githubusercontent.com/0mkar-07/contest-tracker/main/data/contests.json",
   "auto_sync_hours": 6
 }
