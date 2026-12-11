@@ -205,6 +205,7 @@
     .icon-btn {
       width: 28px; height: 28px; padding: 0; justify-content: center; border-radius: 6px;
       background: transparent; border: 1px solid transparent; color: var(--muted); font-size: 0.85rem;
+      text-decoration: none; display: inline-flex; align-items: center;
     }
     .icon-btn:hover { background: var(--surface-2); border-color: var(--border); color: var(--text); }
     .icon-btn.starred { color: var(--soon); }
@@ -323,6 +324,7 @@
               <button class="pill-tab active" onclick="setTimeTab('all', this)">All</button>
               <button class="pill-tab" onclick="setTimeTab('live', this)">Live</button>
               <button class="pill-tab" onclick="setTimeTab('today', this)">Today</button>
+              <button class="pill-tab" onclick="setTimeTab('tomorrow', this)">Tomorrow</button>
               <button class="pill-tab" onclick="setTimeTab('week', this)">This Week</button>
               <button class="pill-tab" onclick="setTimeTab('later', this)">Later</button>
             </div>
@@ -637,6 +639,7 @@
       const starOnly = document.getElementById("starFilter").value === "starred";
       const now = Date.now();
       const todayEnd = new Date(); todayEnd.setHours(23, 59, 59, 999);
+      const tomorrowEnd = new Date(todayEnd); tomorrowEnd.setDate(tomorrowEnd.getDate() + 1);
       const weekEnd = now + 7 * 86400 * 1000;
 
       return state.contests.filter(c => {
@@ -648,7 +651,8 @@
         if (end < now) return false;
         if (state.timeTab === "live" && !(now >= start && now <= end)) return false;
         if (state.timeTab === "today" && !(start >= now && start <= todayEnd.getTime())) return false;
-        if (state.timeTab === "week" && !(start >= now && start <= weekEnd)) return false;
+        if (state.timeTab === "tomorrow" && !(start > todayEnd.getTime() && start <= tomorrowEnd.getTime())) return false;
+        if (state.timeTab === "week" && !(start > tomorrowEnd.getTime() && start <= weekEnd)) return false;
         if (state.timeTab === "later" && !(start > weekEnd)) return false;
         return true;
       }).sort((a, b) => {
@@ -674,20 +678,23 @@
       }
       const now = Date.now();
       const todayEnd = new Date(); todayEnd.setHours(23, 59, 59, 999);
+      const tomorrowEnd = new Date(todayEnd); tomorrowEnd.setDate(tomorrowEnd.getDate() + 1);
       const weekEnd = now + 7 * 86400 * 1000;
 
       const groups = [
         { key: "live", label: "🟢 Live Now", rows: [] },
         { key: "today", label: "📅 Today", rows: [] },
-        { key: "week", label: "📅 This Week", rows: [] },
+        { key: "tomorrow", label: "🌅 Tomorrow", rows: [] },
+        { key: "week", label: "📆 This Week", rows: [] },
         { key: "later", label: "📚 Later", rows: [] },
       ];
       for (const c of items) {
         const s = new Date(c.start_utc).getTime(), e = new Date(c.end_utc).getTime();
         if (now >= s && now <= e) groups[0].rows.push(c);
         else if (s <= todayEnd.getTime()) groups[1].rows.push(c);
-        else if (s <= weekEnd) groups[2].rows.push(c);
-        else groups[3].rows.push(c);
+        else if (s <= tomorrowEnd.getTime()) groups[2].rows.push(c);
+        else if (s <= weekEnd) groups[3].rows.push(c);
+        else groups[4].rows.push(c);
       }
 
       let html = "";
