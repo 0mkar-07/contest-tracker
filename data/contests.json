@@ -1,5 +1,5 @@
 {
-  "synced_at_utc": "2026-12-11T11:53:21Z",
+  "synced_at_utc": "2026-12-11T13:08:41Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
@@ -7,28 +7,28 @@
       "ok": true,
       "count": 5,
       "error": null,
-      "checked_at_utc": "2026-12-11T11:53:21Z"
+      "checked_at_utc": "2026-12-11T13:08:41Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
       "count": 1,
       "error": null,
-      "checked_at_utc": "2026-12-11T11:53:21Z"
+      "checked_at_utc": "2026-12-11T13:08:41Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
-      "count": 4,
+      "count": 5,
       "error": null,
-      "checked_at_utc": "2026-12-11T11:53:21Z"
+      "checked_at_utc": "2026-12-11T13:08:41Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
-      "count": 12,
+      "count": 11,
       "error": null,
-      "checked_at_utc": "2026-12-11T11:53:21Z"
+      "checked_at_utc": "2026-12-11T13:08:41Z"
     }
   },
   "contests": [
@@ -42,17 +42,6 @@
       "end_utc": "2026-12-22T11:00:00Z",
       "duration_sec": 1209600,
       "url": "https://codeforces.com/contest/2291"
-    },
-    {
-      "id": "atcoder:1796986800:atcoder-weekday-contest-0220-beta",
-      "platform_id": "atcoder",
-      "platform": "AtCoder",
-      "color": "#10b981",
-      "title": "AtCoder Weekday Contest 0220 Beta",
-      "start_utc": "2026-12-11T11:00:00Z",
-      "end_utc": "2026-12-11T12:00:00Z",
-      "duration_sec": 3600,
-      "url": "https://atcoder.jp/contests/awc0220"
     },
     {
       "id": "codeforces:1796999700:codeforces-round-1140-div-3",
@@ -119,6 +108,17 @@
       "end_utc": "2026-12-13T15:00:00Z",
       "duration_sec": 10800,
       "url": "https://atcoder.jp/contests/agc080"
+    },
+    {
+      "id": "codechef:1797255000:monday-munch-dsa-challenge-033-rated",
+      "platform_id": "codechef",
+      "platform": "CodeChef",
+      "color": "#a855f7",
+      "title": "Monday Munch - DSA Challenge 033 (Rated)",
+      "start_utc": "2026-12-14T13:30:00Z",
+      "end_utc": "2026-12-14T16:30:00Z",
+      "duration_sec": 10800,
+      "url": "https://www.codechef.com/DSAMONDAY033"
     },
     {
       "id": "codeforces:1797258900:educational-codeforces-round-197-rated-for-div-2",
