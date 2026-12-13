@@ -1,5 +1,5 @@
 {
-  "synced_at_utc": "2026-12-12T09:02:50Z",
+  "synced_at_utc": "2026-12-13T03:42:23Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
@@ -7,28 +7,28 @@
       "ok": true,
       "count": 4,
       "error": null,
-      "checked_at_utc": "2026-12-12T09:02:50Z"
+      "checked_at_utc": "2026-12-13T03:42:23Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
-      "count": 1,
+      "count": 2,
       "error": null,
-      "checked_at_utc": "2026-12-12T09:02:50Z"
+      "checked_at_utc": "2026-12-13T03:42:23Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
       "count": 5,
       "error": null,
-      "checked_at_utc": "2026-12-12T09:02:50Z"
+      "checked_at_utc": "2026-12-13T03:42:23Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
-      "count": 10,
+      "count": 9,
       "error": null,
-      "checked_at_utc": "2026-12-12T09:02:50Z"
+      "checked_at_utc": "2026-12-13T03:42:23Z"
     }
   },
   "contests": [
@@ -42,28 +42,6 @@
       "end_utc": "2026-12-22T11:00:00Z",
       "duration_sec": 1209600,
       "url": "https://codeforces.com/contest/2291"
-    },
-    {
-      "id": "atcoder:1797076800:atcoder-beginner-contest-488",
-      "platform_id": "atcoder",
-      "platform": "AtCoder",
-      "color": "#10b981",
-      "title": "AtCoder Beginner Contest 488",
-      "start_utc": "2026-12-12T12:00:00Z",
-      "end_utc": "2026-12-12T13:40:00Z",
-      "duration_sec": 6000,
-      "url": "https://atcoder.jp/contests/abc488"
-    },
-    {
-      "id": "leetcode:1797129000:weekly-contest-532",
-      "platform_id": "leetcode",
-      "platform": "LeetCode",
-      "color": "#f59e0b",
-      "title": "Weekly Contest 532",
-      "start_utc": "2026-12-13T02:30:00Z",
-      "end_utc": "2026-12-13T04:00:00Z",
-      "duration_sec": 5400,
-      "url": "https://leetcode.com/contest/weekly-contest-532"
     },
     {
       "id": "codeforces:1797149100:2026-2027-icpc-nerc-northern-eurasia-finals-unra",
@@ -130,6 +108,28 @@
       "end_utc": "2026-12-16T16:30:00Z",
       "duration_sec": 7200,
       "url": "https://www.codechef.com/START269"
+    },
+    {
+      "id": "leetcode:1797690600:biweekly-contest-198",
+      "platform_id": "leetcode",
+      "platform": "LeetCode",
+      "color": "#f59e0b",
+      "title": "Biweekly Contest 198",
+      "start_utc": "2026-12-19T14:30:00Z",
+      "end_utc": "2026-12-19T16:00:00Z",
+      "duration_sec": 5400,
+      "url": "https://leetcode.com/contest/biweekly-contest-198"
+    },
+    {
+      "id": "leetcode:1797733800:weekly-contest-533",
+      "platform_id": "leetcode",
+      "platform": "LeetCode",
+      "color": "#f59e0b",
+      "title": "Weekly Contest 533",
+      "start_utc": "2026-12-20T02:30:00Z",
+      "end_utc": "2026-12-20T04:00:00Z",
+      "duration_sec": 5400,
+      "url": "https://leetcode.com/contest/weekly-contest-533"
     },
     {
       "id": "atcoder:1797768000:unique-vision-programming-contest-2026-christmas",
