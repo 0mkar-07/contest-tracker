@@ -1,5 +1,5 @@
 {
-  "synced_at_utc": "2026-12-16T05:28:17Z",
+  "synced_at_utc": "2026-12-16T16:35:03Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
@@ -7,28 +7,28 @@
       "ok": true,
       "count": 8,
       "error": null,
-      "checked_at_utc": "2026-12-16T05:28:17Z"
+      "checked_at_utc": "2026-12-16T16:35:03Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
       "count": 2,
       "error": null,
-      "checked_at_utc": "2026-12-16T05:28:17Z"
+      "checked_at_utc": "2026-12-16T16:35:03Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
-      "count": 4,
+      "count": 3,
       "error": null,
-      "checked_at_utc": "2026-12-16T05:28:17Z"
+      "checked_at_utc": "2026-12-16T16:35:03Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
       "count": 10,
       "error": null,
-      "checked_at_utc": "2026-12-16T05:28:17Z"
+      "checked_at_utc": "2026-12-16T16:35:03Z"
     }
   },
   "contests": [
@@ -42,17 +42,6 @@
       "end_utc": "2026-12-22T11:00:00Z",
       "duration_sec": 1209600,
       "url": "https://codeforces.com/contest/2291"
-    },
-    {
-      "id": "codechef:1797431400:starters-269",
-      "platform_id": "codechef",
-      "platform": "CodeChef",
-      "color": "#a855f7",
-      "title": "Starters 269",
-      "start_utc": "2026-12-16T14:30:00Z",
-      "end_utc": "2026-12-16T16:30:00Z",
-      "duration_sec": 7200,
-      "url": "https://www.codechef.com/START269"
     },
     {
       "id": "leetcode:1797690600:biweekly-contest-198",
@@ -99,33 +88,33 @@
       "url": "https://atcoder.jp/contests/abc489"
     },
     {
-      "id": "codeforces:1797950100:codeforces-round-div-1",
+      "id": "codeforces:1797950100:codeforces-round-1142-div-1",
       "platform_id": "codeforces",
       "platform": "Codeforces",
       "color": "#3b82f6",
-      "title": "Codeforces Round (Div. 1)",
+      "title": "Codeforces Round 1142 (Div. 1)",
       "start_utc": "2026-12-22T14:35:00Z",
       "end_utc": "2026-12-22T17:35:00Z",
       "duration_sec": 10800,
       "url": "https://codeforces.com/contest/2302"
     },
     {
-      "id": "codeforces:1797950100:codeforces-round-div-2",
+      "id": "codeforces:1797950100:codeforces-round-1142-div-2",
       "platform_id": "codeforces",
       "platform": "Codeforces",
       "color": "#3b82f6",
-      "title": "Codeforces Round (Div. 2)",
+      "title": "Codeforces Round 1142 (Div. 2)",
       "start_utc": "2026-12-22T14:35:00Z",
       "end_utc": "2026-12-22T17:35:00Z",
       "duration_sec": 10800,
       "url": "https://codeforces.com/contest/2303"
     },
     {
-      "id": "codeforces:1797950100:codeforces-round-div-3",
+      "id": "codeforces:1797950100:codeforces-round-1142-div-3",
       "platform_id": "codeforces",
       "platform": "Codeforces",
       "color": "#3b82f6",
-      "title": "Codeforces Round (Div. 3)",
+      "title": "Codeforces Round 1142 (Div. 3)",
       "start_utc": "2026-12-22T14:35:00Z",
       "end_utc": "2026-12-22T17:35:00Z",
       "duration_sec": 10800,
@@ -143,11 +132,11 @@
       "url": "https://www.codechef.com/START270"
     },
     {
-      "id": "codeforces:1798122900:codeforces-round-div-3",
+      "id": "codeforces:1798122900:codeforces-round-1143-div-3",
       "platform_id": "codeforces",
       "platform": "Codeforces",
       "color": "#3b82f6",
-      "title": "Codeforces Round (Div. 3)",
+      "title": "Codeforces Round 1143 (Div. 3)",
       "start_utc": "2026-12-24T14:35:00Z",
       "end_utc": "2026-12-24T17:05:00Z",
       "duration_sec": 9000,
@@ -176,11 +165,11 @@
       "url": "https://atcoder.jp/contests/abc490"
     },
     {
-      "id": "codeforces:1798295700:codeforces-round-div-2",
+      "id": "codeforces:1798295700:codeforces-round-1144-div-2",
       "platform_id": "codeforces",
       "platform": "Codeforces",
       "color": "#3b82f6",
-      "title": "Codeforces Round (Div. 2)",
+      "title": "Codeforces Round 1144 (Div. 2)",
       "start_utc": "2026-12-26T14:35:00Z",
       "end_utc": "2026-12-26T16:35:00Z",
       "duration_sec": 7200,
