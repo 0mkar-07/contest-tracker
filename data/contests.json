@@ -1,34 +1,34 @@
 {
-  "synced_at_utc": "2026-12-15T09:18:26Z",
+  "synced_at_utc": "2026-12-16T05:28:17Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
       "name": "Codeforces",
       "ok": true,
-      "count": 4,
+      "count": 8,
       "error": null,
-      "checked_at_utc": "2026-12-15T09:18:26Z"
+      "checked_at_utc": "2026-12-16T05:28:17Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
       "count": 2,
       "error": null,
-      "checked_at_utc": "2026-12-15T09:18:26Z"
+      "checked_at_utc": "2026-12-16T05:28:17Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
       "count": 4,
       "error": null,
-      "checked_at_utc": "2026-12-15T09:18:26Z"
+      "checked_at_utc": "2026-12-16T05:28:17Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
       "count": 10,
       "error": null,
-      "checked_at_utc": "2026-12-15T09:18:26Z"
+      "checked_at_utc": "2026-12-16T05:28:17Z"
     }
   },
   "contests": [
@@ -42,17 +42,6 @@
       "end_utc": "2026-12-22T11:00:00Z",
       "duration_sec": 1209600,
       "url": "https://codeforces.com/contest/2291"
-    },
-    {
-      "id": "codeforces:1797345300:codeforces-round-1141-div-2",
-      "platform_id": "codeforces",
-      "platform": "Codeforces",
-      "color": "#3b82f6",
-      "title": "Codeforces Round 1141 (Div. 2)",
-      "start_utc": "2026-12-15T14:35:00Z",
-      "end_utc": "2026-12-15T16:35:00Z",
-      "duration_sec": 7200,
-      "url": "https://codeforces.com/contest/2297"
     },
     {
       "id": "codechef:1797431400:starters-269",
@@ -110,15 +99,37 @@
       "url": "https://atcoder.jp/contests/abc489"
     },
     {
-      "id": "codeforces:1797950100:codeforces-round-1142-div-3",
+      "id": "codeforces:1797950100:codeforces-round-div-1",
       "platform_id": "codeforces",
       "platform": "Codeforces",
       "color": "#3b82f6",
-      "title": "Codeforces Round 1142 (Div. 3)",
+      "title": "Codeforces Round (Div. 1)",
       "start_utc": "2026-12-22T14:35:00Z",
-      "end_utc": "2026-12-22T16:50:00Z",
-      "duration_sec": 8100,
-      "url": "https://codeforces.com/contest/2298"
+      "end_utc": "2026-12-22T17:35:00Z",
+      "duration_sec": 10800,
+      "url": "https://codeforces.com/contest/2302"
+    },
+    {
+      "id": "codeforces:1797950100:codeforces-round-div-2",
+      "platform_id": "codeforces",
+      "platform": "Codeforces",
+      "color": "#3b82f6",
+      "title": "Codeforces Round (Div. 2)",
+      "start_utc": "2026-12-22T14:35:00Z",
+      "end_utc": "2026-12-22T17:35:00Z",
+      "duration_sec": 10800,
+      "url": "https://codeforces.com/contest/2303"
+    },
+    {
+      "id": "codeforces:1797950100:codeforces-round-div-3",
+      "platform_id": "codeforces",
+      "platform": "Codeforces",
+      "color": "#3b82f6",
+      "title": "Codeforces Round (Div. 3)",
+      "start_utc": "2026-12-22T14:35:00Z",
+      "end_utc": "2026-12-22T17:35:00Z",
+      "duration_sec": 10800,
+      "url": "https://codeforces.com/contest/2304"
     },
     {
       "id": "codechef:1798036200:starters-270",
@@ -130,6 +141,17 @@
       "end_utc": "2026-12-23T16:30:00Z",
       "duration_sec": 7200,
       "url": "https://www.codechef.com/START270"
+    },
+    {
+      "id": "codeforces:1798122900:codeforces-round-div-3",
+      "platform_id": "codeforces",
+      "platform": "Codeforces",
+      "color": "#3b82f6",
+      "title": "Codeforces Round (Div. 3)",
+      "start_utc": "2026-12-24T14:35:00Z",
+      "end_utc": "2026-12-24T17:05:00Z",
+      "duration_sec": 9000,
+      "url": "https://codeforces.com/contest/2305"
     },
     {
       "id": "atcoder:1798264800:atcoder-heuristic-contest-076",
@@ -154,6 +176,17 @@
       "url": "https://atcoder.jp/contests/abc490"
     },
     {
+      "id": "codeforces:1798295700:codeforces-round-div-2",
+      "platform_id": "codeforces",
+      "platform": "Codeforces",
+      "color": "#3b82f6",
+      "title": "Codeforces Round (Div. 2)",
+      "start_utc": "2026-12-26T14:35:00Z",
+      "end_utc": "2026-12-26T16:35:00Z",
+      "duration_sec": 7200,
+      "url": "https://codeforces.com/contest/2300"
+    },
+    {
       "id": "atcoder:1798372800:atcoder-grand-contest-081",
       "platform_id": "atcoder",
       "platform": "AtCoder",
@@ -163,6 +196,17 @@
       "end_utc": "2026-12-27T15:00:00Z",
       "duration_sec": 10800,
       "url": "https://atcoder.jp/contests/agc081"
+    },
+    {
+      "id": "codeforces:1798554900:good-bye-2026",
+      "platform_id": "codeforces",
+      "platform": "Codeforces",
+      "color": "#3b82f6",
+      "title": "Good Bye 2026",
+      "start_utc": "2026-12-29T14:35:00Z",
+      "end_utc": "2026-12-29T17:35:00Z",
+      "duration_sec": 10800,
+      "url": "https://codeforces.com/contest/2301"
     },
     {
       "id": "codechef:1798641000:starters-271",
