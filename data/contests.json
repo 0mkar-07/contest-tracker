@@ -1,34 +1,34 @@
 {
-  "synced_at_utc": "2026-12-17T12:13:14Z",
+  "synced_at_utc": "2026-12-17T21:41:35Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
       "name": "Codeforces",
       "ok": true,
-      "count": 8,
+      "count": 10,
       "error": null,
-      "checked_at_utc": "2026-12-17T12:13:14Z"
+      "checked_at_utc": "2026-12-17T21:41:35Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
       "count": 2,
       "error": null,
-      "checked_at_utc": "2026-12-17T12:13:14Z"
+      "checked_at_utc": "2026-12-17T21:41:35Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
       "count": 3,
       "error": null,
-      "checked_at_utc": "2026-12-17T12:13:14Z"
+      "checked_at_utc": "2026-12-17T21:41:35Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
       "count": 10,
       "error": null,
-      "checked_at_utc": "2026-12-17T12:13:14Z"
+      "checked_at_utc": "2026-12-17T21:41:35Z"
     }
   },
   "contests": [
@@ -220,6 +220,17 @@
       "url": "https://atcoder.jp/contests/abc491"
     },
     {
+      "id": "codeforces:1799159700:hello-2027",
+      "platform_id": "codeforces",
+      "platform": "Codeforces",
+      "color": "#3b82f6",
+      "title": "Hello 2027",
+      "start_utc": "2027-01-05T14:35:00Z",
+      "end_utc": "2027-01-05T17:35:00Z",
+      "duration_sec": 10800,
+      "url": "https://codeforces.com/contest/2306"
+    },
+    {
       "id": "codechef:1799245800:starters-272",
       "platform_id": "codechef",
       "platform": "CodeChef",
@@ -229,6 +240,17 @@
       "end_utc": "2027-01-06T16:30:00Z",
       "duration_sec": 7200,
       "url": "https://www.codechef.com/START272"
+    },
+    {
+      "id": "codeforces:1799332500:codeforces-round-div-2",
+      "platform_id": "codeforces",
+      "platform": "Codeforces",
+      "color": "#3b82f6",
+      "title": "Codeforces Round (Div. 2)",
+      "start_utc": "2027-01-07T14:35:00Z",
+      "end_utc": "2027-01-07T16:35:00Z",
+      "duration_sec": 7200,
+      "url": "https://codeforces.com/contest/2307"
     },
     {
       "id": "atcoder:1799496000:atcoder-beginner-contest-492-promotion-of-engine",
