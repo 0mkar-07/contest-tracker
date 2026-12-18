@@ -1,5 +1,5 @@
 {
-  "synced_at_utc": "2026-12-18T11:51:23Z",
+  "synced_at_utc": "2026-12-18T17:14:42Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
@@ -7,28 +7,28 @@
       "ok": true,
       "count": 10,
       "error": null,
-      "checked_at_utc": "2026-12-18T11:51:23Z"
+      "checked_at_utc": "2026-12-18T17:14:42Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
       "count": 2,
       "error": null,
-      "checked_at_utc": "2026-12-18T11:51:23Z"
+      "checked_at_utc": "2026-12-18T17:14:42Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
       "count": 4,
       "error": null,
-      "checked_at_utc": "2026-12-18T11:51:23Z"
+      "checked_at_utc": "2026-12-18T17:14:42Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
-      "count": 11,
+      "count": 10,
       "error": null,
-      "checked_at_utc": "2026-12-18T11:51:23Z"
+      "checked_at_utc": "2026-12-18T17:14:42Z"
     }
   },
   "contests": [
@@ -42,17 +42,6 @@
       "end_utc": "2026-12-22T11:00:00Z",
       "duration_sec": 1209600,
       "url": "https://codeforces.com/contest/2291"
-    },
-    {
-      "id": "atcoder:1797591600:atcoder-weekday-contest-0225-beta",
-      "platform_id": "atcoder",
-      "platform": "AtCoder",
-      "color": "#10b981",
-      "title": "AtCoder Weekday Contest 0225 Beta",
-      "start_utc": "2026-12-18T11:00:00Z",
-      "end_utc": "2026-12-18T12:00:00Z",
-      "duration_sec": 3600,
-      "url": "https://atcoder.jp/contests/awc0225"
     },
     {
       "id": "leetcode:1797690600:biweekly-contest-198",
