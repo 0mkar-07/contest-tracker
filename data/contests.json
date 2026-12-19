@@ -1,5 +1,5 @@
 {
-  "synced_at_utc": "2026-12-19T11:20:40Z",
+  "synced_at_utc": "2026-12-19T16:23:16Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
@@ -7,28 +7,28 @@
       "ok": true,
       "count": 10,
       "error": null,
-      "checked_at_utc": "2026-12-19T11:20:40Z"
+      "checked_at_utc": "2026-12-19T16:23:16Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
-      "count": 2,
+      "count": 1,
       "error": null,
-      "checked_at_utc": "2026-12-19T11:20:40Z"
+      "checked_at_utc": "2026-12-19T16:23:16Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
       "count": 4,
       "error": null,
-      "checked_at_utc": "2026-12-19T11:20:40Z"
+      "checked_at_utc": "2026-12-19T16:23:16Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
       "count": 10,
       "error": null,
-      "checked_at_utc": "2026-12-19T11:20:40Z"
+      "checked_at_utc": "2026-12-19T16:23:16Z"
     }
   },
   "contests": [
@@ -42,17 +42,6 @@
       "end_utc": "2026-12-22T11:00:00Z",
       "duration_sec": 1209600,
       "url": "https://codeforces.com/contest/2291"
-    },
-    {
-      "id": "leetcode:1797690600:biweekly-contest-198",
-      "platform_id": "leetcode",
-      "platform": "LeetCode",
-      "color": "#f59e0b",
-      "title": "Biweekly Contest 198",
-      "start_utc": "2026-12-19T14:30:00Z",
-      "end_utc": "2026-12-19T16:00:00Z",
-      "duration_sec": 5400,
-      "url": "https://leetcode.com/contest/biweekly-contest-198"
     },
     {
       "id": "leetcode:1797733800:weekly-contest-533",
