@@ -1,5 +1,5 @@
 {
-  "synced_at_utc": "2026-12-19T20:47:10Z",
+  "synced_at_utc": "2026-12-20T03:09:18Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
@@ -7,28 +7,28 @@
       "ok": true,
       "count": 10,
       "error": null,
-      "checked_at_utc": "2026-12-19T20:47:10Z"
+      "checked_at_utc": "2026-12-20T03:09:18Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
       "count": 1,
       "error": null,
-      "checked_at_utc": "2026-12-19T20:47:10Z"
+      "checked_at_utc": "2026-12-20T03:09:18Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
       "count": 4,
       "error": null,
-      "checked_at_utc": "2026-12-19T20:47:10Z"
+      "checked_at_utc": "2026-12-20T03:09:18Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
       "count": 10,
       "error": null,
-      "checked_at_utc": "2026-12-19T20:47:10Z"
+      "checked_at_utc": "2026-12-20T03:09:18Z"
     }
   },
   "contests": [
@@ -42,17 +42,6 @@
       "end_utc": "2026-12-22T11:00:00Z",
       "duration_sec": 1209600,
       "url": "https://codeforces.com/contest/2291"
-    },
-    {
-      "id": "leetcode:1797733800:weekly-contest-533",
-      "platform_id": "leetcode",
-      "platform": "LeetCode",
-      "color": "#f59e0b",
-      "title": "Weekly Contest 533",
-      "start_utc": "2026-12-20T02:30:00Z",
-      "end_utc": "2026-12-20T04:00:00Z",
-      "duration_sec": 5400,
-      "url": "https://leetcode.com/contest/weekly-contest-533"
     },
     {
       "id": "codeforces:1797757500:2026-2027-icpc-swerc-unrated-online-mirror-icpc-",
@@ -174,6 +163,17 @@
       "end_utc": "2026-12-26T16:35:00Z",
       "duration_sec": 7200,
       "url": "https://codeforces.com/contest/2300"
+    },
+    {
+      "id": "leetcode:1798338600:weekly-contest-534",
+      "platform_id": "leetcode",
+      "platform": "LeetCode",
+      "color": "#f59e0b",
+      "title": "Weekly Contest 534",
+      "start_utc": "2026-12-27T02:30:00Z",
+      "end_utc": "2026-12-27T04:00:00Z",
+      "duration_sec": 5400,
+      "url": "https://leetcode.com/contest/weekly-contest-534"
     },
     {
       "id": "atcoder:1798372800:atcoder-grand-contest-081",
