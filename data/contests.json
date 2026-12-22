@@ -1,48 +1,37 @@
 {
-  "synced_at_utc": "2026-12-22T05:43:54Z",
+  "synced_at_utc": "2026-12-22T13:18:33Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
       "name": "Codeforces",
       "ok": true,
-      "count": 9,
+      "count": 8,
       "error": null,
-      "checked_at_utc": "2026-12-22T05:43:54Z"
+      "checked_at_utc": "2026-12-22T13:18:33Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
       "count": 1,
       "error": null,
-      "checked_at_utc": "2026-12-22T05:43:54Z"
+      "checked_at_utc": "2026-12-22T13:18:33Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
       "count": 3,
       "error": null,
-      "checked_at_utc": "2026-12-22T05:43:54Z"
+      "checked_at_utc": "2026-12-22T13:18:33Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
       "count": 9,
       "error": null,
-      "checked_at_utc": "2026-12-22T05:43:54Z"
+      "checked_at_utc": "2026-12-22T13:18:33Z"
     }
   },
   "contests": [
-    {
-      "id": "codeforces:1796727600:icpc-2026-online-challenge-2-powered-by-huawei",
-      "platform_id": "codeforces",
-      "platform": "Codeforces",
-      "color": "#3b82f6",
-      "title": "ICPC 2026 Online Challenge 2 powered by Huawei",
-      "start_utc": "2026-12-08T11:00:00Z",
-      "end_utc": "2026-12-22T11:00:00Z",
-      "duration_sec": 1209600,
-      "url": "https://codeforces.com/contest/2291"
-    },
     {
       "id": "codeforces:1797950100:codeforces-round-1142-div-1",
       "platform_id": "codeforces",
