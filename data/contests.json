@@ -1,70 +1,37 @@
 {
-  "synced_at_utc": "2026-12-22T13:18:33Z",
+  "synced_at_utc": "2026-12-22T22:41:34Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
       "name": "Codeforces",
       "ok": true,
-      "count": 8,
+      "count": 5,
       "error": null,
-      "checked_at_utc": "2026-12-22T13:18:33Z"
+      "checked_at_utc": "2026-12-22T22:41:34Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
       "count": 1,
       "error": null,
-      "checked_at_utc": "2026-12-22T13:18:33Z"
+      "checked_at_utc": "2026-12-22T22:41:34Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
       "count": 3,
       "error": null,
-      "checked_at_utc": "2026-12-22T13:18:33Z"
+      "checked_at_utc": "2026-12-22T22:41:34Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
       "count": 9,
       "error": null,
-      "checked_at_utc": "2026-12-22T13:18:33Z"
+      "checked_at_utc": "2026-12-22T22:41:34Z"
     }
   },
   "contests": [
-    {
-      "id": "codeforces:1797950100:codeforces-round-1142-div-1",
-      "platform_id": "codeforces",
-      "platform": "Codeforces",
-      "color": "#3b82f6",
-      "title": "Codeforces Round 1142 (Div. 1)",
-      "start_utc": "2026-12-22T14:35:00Z",
-      "end_utc": "2026-12-22T17:35:00Z",
-      "duration_sec": 10800,
-      "url": "https://codeforces.com/contest/2302"
-    },
-    {
-      "id": "codeforces:1797950100:codeforces-round-1142-div-2",
-      "platform_id": "codeforces",
-      "platform": "Codeforces",
-      "color": "#3b82f6",
-      "title": "Codeforces Round 1142 (Div. 2)",
-      "start_utc": "2026-12-22T14:35:00Z",
-      "end_utc": "2026-12-22T17:35:00Z",
-      "duration_sec": 10800,
-      "url": "https://codeforces.com/contest/2303"
-    },
-    {
-      "id": "codeforces:1797950100:codeforces-round-1142-div-3",
-      "platform_id": "codeforces",
-      "platform": "Codeforces",
-      "color": "#3b82f6",
-      "title": "Codeforces Round 1142 (Div. 3)",
-      "start_utc": "2026-12-22T14:35:00Z",
-      "end_utc": "2026-12-22T17:35:00Z",
-      "duration_sec": 10800,
-      "url": "https://codeforces.com/contest/2304"
-    },
     {
       "id": "codechef:1798036200:starters-270",
       "platform_id": "codechef",
