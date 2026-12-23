@@ -1,5 +1,5 @@
 {
-  "synced_at_utc": "2026-12-23T04:21:54Z",
+  "synced_at_utc": "2026-12-23T12:57:29Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
@@ -7,37 +7,37 @@
       "ok": true,
       "count": 5,
       "error": null,
-      "checked_at_utc": "2026-12-23T04:21:54Z"
+      "checked_at_utc": "2026-12-23T12:57:29Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
       "count": 1,
       "error": null,
-      "checked_at_utc": "2026-12-23T04:21:54Z"
+      "checked_at_utc": "2026-12-23T12:57:29Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
       "count": 3,
       "error": null,
-      "checked_at_utc": "2026-12-23T04:21:54Z"
+      "checked_at_utc": "2026-12-23T12:57:29Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
-      "count": 9,
+      "count": 10,
       "error": null,
-      "checked_at_utc": "2026-12-23T04:21:54Z"
+      "checked_at_utc": "2026-12-23T12:57:29Z"
     }
   },
   "contests": [
     {
-      "id": "codechef:1798036200:starters-270",
+      "id": "codechef:1798036200:starters-270-rated-till-5-star",
       "platform_id": "codechef",
       "platform": "CodeChef",
       "color": "#a855f7",
-      "title": "Starters 270",
+      "title": "Starters 270(Rated till 5 Star)",
       "start_utc": "2026-12-23T14:30:00Z",
       "end_utc": "2026-12-23T16:30:00Z",
       "duration_sec": 7200,
@@ -196,6 +196,17 @@
       "end_utc": "2027-01-10T14:00:00Z",
       "duration_sec": 7200,
       "url": "https://atcoder.jp/contests/arc235"
+    },
+    {
+      "id": "atcoder:1799640000:aal-contest-002-interactive-24",
+      "platform_id": "atcoder",
+      "platform": "AtCoder",
+      "color": "#10b981",
+      "title": "AAL Contest 002: Interactive 24",
+      "start_utc": "2027-01-11T04:00:00Z",
+      "end_utc": "2027-01-11T10:00:00Z",
+      "duration_sec": 21600,
+      "url": "https://atcoder.jp/contests/aalc002"
     },
     {
       "id": "atcoder:1800187200:atcoder-grand-contest-082",
