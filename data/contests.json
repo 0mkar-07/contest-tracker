@@ -1,48 +1,37 @@
 {
-  "synced_at_utc": "2026-12-24T13:03:21Z",
+  "synced_at_utc": "2026-12-24T22:24:42Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
       "name": "Codeforces",
       "ok": true,
-      "count": 5,
+      "count": 4,
       "error": null,
-      "checked_at_utc": "2026-12-24T13:03:21Z"
+      "checked_at_utc": "2026-12-24T22:24:42Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
       "count": 1,
       "error": null,
-      "checked_at_utc": "2026-12-24T13:03:21Z"
+      "checked_at_utc": "2026-12-24T22:24:42Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
       "count": 2,
       "error": null,
-      "checked_at_utc": "2026-12-24T13:03:21Z"
+      "checked_at_utc": "2026-12-24T22:24:42Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
       "count": 10,
       "error": null,
-      "checked_at_utc": "2026-12-24T13:03:21Z"
+      "checked_at_utc": "2026-12-24T22:24:42Z"
     }
   },
   "contests": [
-    {
-      "id": "codeforces:1798122900:codeforces-round-1143-div-3",
-      "platform_id": "codeforces",
-      "platform": "Codeforces",
-      "color": "#3b82f6",
-      "title": "Codeforces Round 1143 (Div. 3)",
-      "start_utc": "2026-12-24T14:35:00Z",
-      "end_utc": "2026-12-24T17:05:00Z",
-      "duration_sec": 9000,
-      "url": "https://codeforces.com/contest/2305"
-    },
     {
       "id": "atcoder:1798264800:atcoder-heuristic-contest-076",
       "platform_id": "atcoder",
