@@ -1,59 +1,37 @@
 {
-  "synced_at_utc": "2026-12-26T12:14:47Z",
+  "synced_at_utc": "2026-12-26T21:16:36Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
       "name": "Codeforces",
       "ok": true,
-      "count": 4,
+      "count": 3,
       "error": null,
-      "checked_at_utc": "2026-12-26T12:14:47Z"
+      "checked_at_utc": "2026-12-26T21:16:36Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
-      "count": 1,
+      "count": 2,
       "error": null,
-      "checked_at_utc": "2026-12-26T12:14:47Z"
+      "checked_at_utc": "2026-12-26T21:16:36Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
       "count": 3,
       "error": null,
-      "checked_at_utc": "2026-12-26T12:14:47Z"
+      "checked_at_utc": "2026-12-26T21:16:36Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
-      "count": 9,
+      "count": 8,
       "error": null,
-      "checked_at_utc": "2026-12-26T12:14:47Z"
+      "checked_at_utc": "2026-12-26T21:16:36Z"
     }
   },
   "contests": [
-    {
-      "id": "atcoder:1798286400:atcoder-goods-programming-contest-atcoder-beginn",
-      "platform_id": "atcoder",
-      "platform": "AtCoder",
-      "color": "#10b981",
-      "title": "AtCoder Goods Programming Contest (AtCoder Beginner Contest 490)",
-      "start_utc": "2026-12-26T12:00:00Z",
-      "end_utc": "2026-12-26T13:40:00Z",
-      "duration_sec": 6000,
-      "url": "https://atcoder.jp/contests/abc490"
-    },
-    {
-      "id": "codeforces:1798295700:codeforces-round-1144-div-2",
-      "platform_id": "codeforces",
-      "platform": "Codeforces",
-      "color": "#3b82f6",
-      "title": "Codeforces Round 1144 (Div. 2)",
-      "start_utc": "2026-12-26T14:35:00Z",
-      "end_utc": "2026-12-26T16:35:00Z",
-      "duration_sec": 7200,
-      "url": "https://codeforces.com/contest/2300"
-    },
     {
       "id": "leetcode:1798338600:weekly-contest-534",
       "platform_id": "leetcode",
@@ -119,6 +97,17 @@
       "end_utc": "2027-01-02T13:40:00Z",
       "duration_sec": 6000,
       "url": "https://atcoder.jp/contests/abc491"
+    },
+    {
+      "id": "leetcode:1798900200:biweekly-contest-199",
+      "platform_id": "leetcode",
+      "platform": "LeetCode",
+      "color": "#f59e0b",
+      "title": "Biweekly Contest 199",
+      "start_utc": "2027-01-02T14:30:00Z",
+      "end_utc": "2027-01-02T16:00:00Z",
+      "duration_sec": 5400,
+      "url": "https://leetcode.com/contest/biweekly-contest-199"
     },
     {
       "id": "codeforces:1799159700:hello-2027",
