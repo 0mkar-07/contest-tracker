@@ -1,5 +1,5 @@
 {
-  "synced_at_utc": "2026-12-26T21:16:36Z",
+  "synced_at_utc": "2026-12-27T03:49:02Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
@@ -7,42 +7,31 @@
       "ok": true,
       "count": 3,
       "error": null,
-      "checked_at_utc": "2026-12-26T21:16:36Z"
+      "checked_at_utc": "2026-12-27T03:49:02Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
       "count": 2,
       "error": null,
-      "checked_at_utc": "2026-12-26T21:16:36Z"
+      "checked_at_utc": "2026-12-27T03:49:02Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
       "count": 3,
       "error": null,
-      "checked_at_utc": "2026-12-26T21:16:36Z"
+      "checked_at_utc": "2026-12-27T03:49:02Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
       "count": 8,
       "error": null,
-      "checked_at_utc": "2026-12-26T21:16:36Z"
+      "checked_at_utc": "2026-12-27T03:49:02Z"
     }
   },
   "contests": [
-    {
-      "id": "leetcode:1798338600:weekly-contest-534",
-      "platform_id": "leetcode",
-      "platform": "LeetCode",
-      "color": "#f59e0b",
-      "title": "Weekly Contest 534",
-      "start_utc": "2026-12-27T02:30:00Z",
-      "end_utc": "2026-12-27T04:00:00Z",
-      "duration_sec": 5400,
-      "url": "https://leetcode.com/contest/weekly-contest-534"
-    },
     {
       "id": "atcoder:1798372800:atcoder-grand-contest-081",
       "platform_id": "atcoder",
@@ -108,6 +97,17 @@
       "end_utc": "2027-01-02T16:00:00Z",
       "duration_sec": 5400,
       "url": "https://leetcode.com/contest/biweekly-contest-199"
+    },
+    {
+      "id": "leetcode:1798943400:weekly-contest-535",
+      "platform_id": "leetcode",
+      "platform": "LeetCode",
+      "color": "#f59e0b",
+      "title": "Weekly Contest 535",
+      "start_utc": "2027-01-03T02:30:00Z",
+      "end_utc": "2027-01-03T04:00:00Z",
+      "duration_sec": 5400,
+      "url": "https://leetcode.com/contest/weekly-contest-535"
     },
     {
       "id": "codeforces:1799159700:hello-2027",
