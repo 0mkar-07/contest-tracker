@@ -1,5 +1,5 @@
 {
-  "synced_at_utc": "2026-12-28T15:19:17Z",
+  "synced_at_utc": "2026-12-29T01:24:54Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
@@ -7,42 +7,31 @@
       "ok": true,
       "count": 3,
       "error": null,
-      "checked_at_utc": "2026-12-28T15:19:17Z"
+      "checked_at_utc": "2026-12-29T01:24:54Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
       "count": 2,
       "error": null,
-      "checked_at_utc": "2026-12-28T15:19:17Z"
+      "checked_at_utc": "2026-12-29T01:24:54Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
-      "count": 3,
+      "count": 2,
       "error": null,
-      "checked_at_utc": "2026-12-28T15:19:17Z"
+      "checked_at_utc": "2026-12-29T01:24:54Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
       "count": 8,
       "error": null,
-      "checked_at_utc": "2026-12-28T15:19:17Z"
+      "checked_at_utc": "2026-12-29T01:24:54Z"
     }
   },
   "contests": [
-    {
-      "id": "codechef:1798464600:monday-munch-dsa-challenge-035-rated",
-      "platform_id": "codechef",
-      "platform": "CodeChef",
-      "color": "#a855f7",
-      "title": "Monday Munch - DSA Challenge 035 (Rated)",
-      "start_utc": "2026-12-28T13:30:00Z",
-      "end_utc": "2026-12-28T16:30:00Z",
-      "duration_sec": 10800,
-      "url": "https://www.codechef.com/DSAMONDAY035"
-    },
     {
       "id": "codeforces:1798554900:good-bye-2026",
       "platform_id": "codeforces",
