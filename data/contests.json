@@ -1,5 +1,5 @@
 {
-  "synced_at_utc": "2026-12-30T04:31:36Z",
+  "synced_at_utc": "2026-12-30T13:30:13Z",
   "source": "cloud",
   "statuses": {
     "codeforces": {
@@ -7,37 +7,37 @@
       "ok": true,
       "count": 3,
       "error": null,
-      "checked_at_utc": "2026-12-30T04:31:36Z"
+      "checked_at_utc": "2026-12-30T13:30:13Z"
     },
     "leetcode": {
       "name": "LeetCode",
       "ok": true,
       "count": 2,
       "error": null,
-      "checked_at_utc": "2026-12-30T04:31:36Z"
+      "checked_at_utc": "2026-12-30T13:30:13Z"
     },
     "codechef": {
       "name": "CodeChef",
       "ok": true,
       "count": 2,
       "error": null,
-      "checked_at_utc": "2026-12-30T04:31:36Z"
+      "checked_at_utc": "2026-12-30T13:30:13Z"
     },
     "atcoder": {
       "name": "AtCoder",
       "ok": true,
       "count": 8,
       "error": null,
-      "checked_at_utc": "2026-12-30T04:31:36Z"
+      "checked_at_utc": "2026-12-30T13:30:13Z"
     }
   },
   "contests": [
     {
-      "id": "codechef:1798641000:starters-271",
+      "id": "codechef:1798641000:starters-271-rated-till-6-star",
       "platform_id": "codechef",
       "platform": "CodeChef",
       "color": "#a855f7",
-      "title": "Starters 271",
+      "title": "Starters 271(Rated till 6 Star)",
       "start_utc": "2026-12-30T14:30:00Z",
       "end_utc": "2026-12-30T16:30:00Z",
       "duration_sec": 7200,
